@@ -1,0 +1,8 @@
+# Metadata
+**Category:** - Coding
+**Topic:** - Competitive Programming
+**Subtopic:** - ["Graph Algorithms", "Searching Algorithms", "Greedy Algorithms", "Algorithm Complexity and Big O Notation"]
+**Difficulty:** - Hard
+**Languages:** - C++
+**Number of Approaches:** - 3, $O(3^n) \to O(n) \to O(1)$
+**Number of Chains:** - 7

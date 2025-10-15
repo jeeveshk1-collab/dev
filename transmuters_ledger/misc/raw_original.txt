@@ -1,0 +1,665 @@
+# Metadata
+
+**Category:** - Coding
+
+**Topic:** - Competitive Programming
+
+**Subtopic:** - ["Algorithm Complexity and Big O Notation"]
+
+**Difficulty:** - Hard
+
+**Languages:** - C++
+
+**Number of Approaches:** - 5, \( O(n^3) \to O(a + b + c) \to O(n^3) \to O(n^3) \to O(1) \)
+
+**Number of Chains:** - 7
+
+---
+
+**[User]**
+
+*Demark the start of the User's activity*
+
+---
+
+**[PROMPT]**
+
+Flatland is inhabited by pixels of three colors: red, green and blue. We know that if two pixels of different colors meet in a violent fight, only one of them survives the fight (that is, the total number of pixels decreases by one). Besides, if pixels of colors \( x \) and \( y \) \( (x≠y) \) meet in a violent fight, then the pixel that survives the fight immediately changes its color to \( z \) \( (z≠x; z≠y) \) . Pixels of the same color are friends, so they don't fight.
+
+The King of Flatland knows that his land will be peaceful and prosperous when the pixels are of the same color. For each of the three colors you know the number of pixels of this color that inhabit Flatland. Help the king and determine whether fights can bring peace and prosperity to the country and if it is possible, find the minimum number of fights needed to make the land peaceful and prosperous.
+
+ **Input Format:-**
+
+The first line contains three space-separated integers \( a \) , \( b \) and \( c \) \( (0<=a,b,c<=2^{31}; a+b+c>0) \) — the number of red, green and blue pixels, correspondingly.
+
+ **Output Format:-**
+
+Print a single number — the minimum number of pixel fights before the country becomes peaceful and prosperous. If making the country peaceful and prosperous is impossible, print -1.
+
+**Examples:-**
+
+Example 1
+
+ - Input: 1
+
+```
+1 1 1
+```
+
+ - Output: 1
+
+```
+1
+```
+
+ Example 2
+
+ - Input: 2
+
+```
+3 1 0
+```
+
+ - Output: 2
+
+```
+3
+```
+
+ **Note:-**
+
+In the first test sample the country needs only one fight to achieve peace and prosperity. Besides, it can be any fight whatsoever. For example, let's assume that the green and the blue pixels fight, then the surviving pixel will be red. As a result, after the fight there are two red pixels. There won't be other pixels.
+
+In the second sample the following sequence of fights is possible: red and blue, green and red, red and blue. As a result, after all fights there is one green pixel left.
+
+---
+
+---
+
+---
+
+**[Assistant]**
+
+*Demark the start of the Assistant's activity*
+
+---
+
+---
+
+---
+
+**[CHAIN_01]**
+
+**Analyzing the Problem and Understanding the Requirements**
+
+---
+
+**[THOUGHT_01_01]**
+
+**Interpreting the Problem Statement and Input/Output Structure**
+
+- The problem provides initial counts for red, green, and blue pixels (\( a, b, c \)), where each is a non-negative integer and at least one is positive.
+- A "fight" is only possible between pixels of two different colors; the winner always changes to the third color, and the total number of pixels decreases by one after each fight.
+- The desired output is the minimal number of such fights required to make all remaining pixels the same color, or \(-1\) if it is impossible.
+
+---
+
+**[THOUGHT_01_02]**
+
+**Clarifying the Mechanics of Pixel Fights and Allowed Actions**
+
+- Fights only occur between pixels of different colors; same-color pixels cannot fight, which means the reduction must always involve color transformation.
+- Each fight removes two pixels of different colors and adds one pixel of the third color, effectively shifting the color distribution and reducing the total pixel count.
+- The sequence of fights can affect the resulting color composition, so understanding the transformation rules is key to planning a sequence that achieves uniform color.
+
+---
+
+**[THOUGHT_01_03]**
+
+**Defining the Objective and Potential Challenges**
+
+- The primary goal is to identify the minimum number of fights needed to reach a state where all pixels are of a single color.
+- A secondary challenge is to determine if such a peaceful state is always possible for all valid inputs, or if there exist certain initial configurations where it is impossible.
+- Additional complexity may arise from very large inputs, requiring an approach that can handle large inputs.
+
+---
+
+---
+
+---
+
+**[CHAIN_02]**
+
+**Analyzing Sample and Edge Test Cases**
+
+---
+
+**[THOUGHT_02_01]**
+
+**Sample Test Case 1**
+
+- Input: \( 1\ 1\ 1 \)
+- Output: \( 1 \)
+- Explanation for the Output: The three colors are equally represented. Choose any two different colors to fight. For instance, green versus blue. Each of those two pixels is removed, and the survivor changes to the remaining color (red). After this single fight, every pixel left on the board shares the same color, so the land is already peaceful.
+
+---
+
+**[THOUGHT_02_02]**
+
+**Sample Test Case 2**
+
+- Input: \( 3 1 0 \)
+- Output: \( 3 \)
+- Explanation for the Output:  
+  To eliminate red and green simultaneously, at least \(3\) fights are needed. One optimal sequence is:
+  1. Red vs Green , survivor turns Blue  (counts become \(2,0,1\))  
+  2. Red vs Blue  , survivor turns Green (counts \(1,1,0\))  
+  3. Red vs Green , survivor turns Blue  (counts \(0,0,1\))  
+  After these three fights only blue pixels remain, and no smaller number of fights can achieve a single-color state.
+
+---
+
+**[THOUGHT_02_03]**
+
+**Edge Cases to Consider**
+
+- Edge Case 1:
+  - Input: \( 0\ 0\ 5 \)
+  - Output: \( 0 \)
+  - Explanation: All pixels are already of the same color (blue), so no fights are needed.
+- Edge Case 2:
+  - Input: \( 1\ 0\ 0 \)
+  - Output: \( 0 \)
+  - Explanation: Only one pixel exists, already peaceful, requiring zero fights.
+- Edge Case 3:
+  - Input: \( 2\ 3\ 5 \)
+  - Output: \( 5 \)
+  - Explanation: To make all pixels the same color, we reduce the other two colors to zero by fighting green and blue pixels together to create reds. The sequence:
+    1. (2, 3, 5) -> (3, 2, 4)   [green + blue -> red]
+    2. (3, 2, 4) -> (4, 1, 3)   [green + blue -> red]
+    3. (4, 1, 3) -> (5, 0, 2)   [green + blue -> red]
+    4. (5, 0, 2) -> (4, 1, 1)   [red + blue -> green]
+    5. (4, 1, 1) -> (5, 0, 0)   [green + blue -> red]
+
+    Now all pixels are red. There is no sequence possible with less than 5 fights that lead to only one pixel remaining. So the final output should be 5.
+
+---
+
+---
+
+---
+
+**[CHAIN_03]**
+
+**Considering a Brute Force Approach by Simulating All Fight Sequences**
+
+---
+
+**[THOUGHT_03_01]**
+
+**Motivation behind using this approach**
+
+- The brute force simulation is a natural starting point, as it directly reflects the problem's process and ensures every sequence of possible fights is explored.
+- The goal is to guarantee correctness by explicitly simulating every possible fight until all pixels are of the same color or no further moves are possible.
+- Previous approaches or intuition may fail to consider all paths, especially when multiple colors can be reduced in parallel; this method avoids missing any configuration but potentially at the expense of efficiency.
+
+---
+
+**[THOUGHT_03_02]**
+
+**Step by Step Formulation**
+
+- For a given configuration \( (r, g, b) \), enumerate all possible pairs of different-colored pixels and simulate a fight between each possible pair.
+- After each fight, update the pixel counts accordingly (e.g., fighting red and green produces one more blue, and both red and green decrease by one).
+- Use recursion or a queue to track all possible next configurations, continuing the process until a state with all pixels of the same color is reached or no further moves are possible.
+- Keep a record of already-visited states to avoid redundant computations.
+- Among all possible finished states, record the minimal number of fights taken to reach a peaceful state.
+
+---
+
+**[THOUGHT_03_03]**
+
+**Complexity Analysis**
+- **Time Complexity**
+  - Each state \( (r, g, b) \) can lead to up to 3 new states (fight pairs), and the range for each color can be up to the sum of the initial pixel counts.
+  - In the worst case, the total number of unique states can be on the order of \( O(n^3) \), where \( n \) is the maximum of \( a, b, c \).
+  - So the overall time complexity is \( O(n^3) \).
+- **Space Complexity**
+  - Storing all visited states requires \( O(n^3) \) space in the worst case, as every possible configuration may be reached.
+  - The call stack or queue for simulating all paths may also require up to \( O(n^3) \) space.
+  - So the overall space complexity is \( O(n^3) \).
+
+---
+
+**[THOUGHT_03_04]**
+
+**Strengths and Limitations**
+- **Strengths**
+  - Guarantees that all possible fight sequences are explored, ensuring correctness for small input sizes.
+  - Conceptually simple and closely follows the actual process described in the problem.
+  - Easily adaptable for debugging or analyzing small cases and learning how the process evolves.
+- **Limitations**
+  - Extremely inefficient for large input sizes due to combinatorial explosion in the number of states.
+  - Not feasible for inputs near the upper bound \( (2^{31}) \), making it unusable for most real test cases.
+  - High space usage and the risk of stack overflow or out-of-memory errors with even moderate inputs.
+
+---
+
+---
+
+---
+
+**[CHAIN_04]**
+
+**Considering a Greedy Pair Elimination Based Only on the Largest Group**
+
+---
+
+**[THOUGHT_04_01]**
+
+**Motivation behind using this approach**
+
+- The brute force approach is too slow for large inputs, so a greedy idea is appealing for its potential simplicity and speed.
+- The intuition is to always eliminate the smallest groups first by repeatedly matching them with the largest group, hoping to reach a peaceful state quickly.
+- The improvement over brute force is in reducing the number of simulated paths: instead of exploring all, this approach follows just one "greedy" path at every step.
+
+---
+
+**[THOUGHT_04_02]**
+
+**Step by Step Formulation**
+
+- At each step, examine the counts of the three color groups and determine which two have the smallest counts.
+- As long as at least two color groups are non-zero, repeatedly do the following:
+  - Select the two color groups with the smallest non-zero counts, remove one pixel from each, and add one pixel to the third (largest) group. This simulates a fight between the two smaller groups, with the survivor becoming the color of the largest group.
+  - Increase the fight counter by one after each fight.
+  - After the operation, update the counts and identify the new largest, middle, and smallest groups for the next iteration.
+- Continue this process until at most one color group remains with non-zero pixels (i.e., two groups have become zero).
+- When only one color group remains, output the total fight counter as the result.
+
+---
+
+**[THOUGHT_04_03]**
+
+**Complexity Analysis**
+- **Time Complexity**
+  - At each step, a single fight is simulated and the group counts are updated.
+  - The process is repeated until at most one group remains, resulting in at most \( a + b + c \) steps.
+  - So the overall time complexity is \( O(a + b + c) \).
+- **Space Complexity**
+  - Only the current group counts and a counter for the number of fights need to be stored.
+  - There is no need to remember or backtrack previous configurations.
+  - So the overall space complexity is \( O(1) \).
+
+---
+
+**[THOUGHT_04_04]**
+
+**Strengths and Limitations**
+- **Strengths**
+  - Much faster and more memory-efficient than brute force, practical even for large input sizes.
+  - Simple to implement and reason about for most inputs.
+  - Always finds a solution path when the greedy choice is valid.
+- **Limitations**
+  - Greedy elimination may fail for cases where the precise configuration matters for feasibility (e.g., sums of group sizes being odd or even).
+  - Can lead to incorrect results for certain initial states, missing impossible cases or not minimizing the number of fights.
+
+---
+
+---
+
+---
+
+**[CHAIN_05]**
+
+**Considering a Recursive State Exploration Without Pruning**
+
+---
+
+**[THOUGHT_05_01]**
+
+**Motivation behind using this approach**
+
+- The greedy method does not guarantee correctness due to its disregard for important invariants such as parity, so an exhaustive approach that tries every possible sequence is reconsidered.
+- Instead of pure brute force, recursion allows for systematic exploration of all fight outcomes, hoping that some sequences may lead to peace more efficiently.
+- The improvement over previous brute force is that recursion makes it easier to encode branching choices, but it still does not incorporate any optimization or state-pruning.
+
+---
+
+**[THOUGHT_05_02]**
+
+**Step by Step Formulation**
+
+- Define a recursive function that takes the current counts \( (r, g, b) \) and the current fight count as input.
+- For every valid pair of different colors, recursively simulate a fight, decrementing each by one and incrementing the third color by one, and increment the fight count.
+- The recursion continues for each new state, exploring all possible outcomes.
+- If a base case is reached where only one color remains (the other two counts are zero), update a global minimum if the current path used fewer fights.
+- No memoization or visited state tracking is used, so the same state may be recomputed many times.
+
+---
+
+**[THOUGHT_05_03]**
+
+**Complexity Analysis**
+- **Time Complexity**
+  - Each recursive call can branch up to 3 ways, and the depth can be up to \( a + b + c \).
+  - The number of unique states can be up to \( O(n^3) \), but without pruning, many redundant computations occur, leading to a highly exponential time complexity.
+  - So the overall time complexity is worse than \( O(n^3) \), essentially exponential in input size.
+- **Space Complexity**
+  - The recursion stack can reach a depth of up to \( a + b + c \).
+  - Each function call allocates constant extra space, but the total number of simultaneous calls is linear in the worst case.
+  - So the overall space complexity is \( O(a + b + c) \).
+
+---
+
+**[THOUGHT_05_04]**
+
+**Strengths and Limitations**
+- **Strengths**
+  - Systematically explores all possible sequences of fights, ensuring that if a solution exists, it will be found.
+  - Easier to encode and follow than flat brute-force, especially for learning recursive backtracking patterns.
+  - May perform slightly better than pure brute-force in rare cases by returning early if a solution is found.
+- **Limitations**
+  - No memoization means redundant exploration of the same states, wasting time and resources.
+  - Still not practical for moderate or large input sizes due to the exponential number of recursive calls.
+  - Fails to leverage any mathematical invariants (such as parity), and can miss obvious impossibility or efficiency optimizations.
+
+---
+
+---
+
+---
+
+**[CHAIN_06]**
+
+**Considering a Memoized Dynamic Programming over States**
+
+---
+
+**[THOUGHT_06_01]**
+
+**Motivation behind using this approach**
+
+- The pure recursive exploration from the previous approach results in redundant computation and exponential time, as the same states can be revisited multiple times.
+- Memoization offers a way to optimize by remembering the result for each unique state, avoiding recalculating the minimal number of fights for previously encountered configurations.
+- This is an improvement in efficiency, potentially making the approach feasible for small and moderate input sizes while retaining the generality of exploring all possible fight sequences.
+
+---
+
+**[THOUGHT_06_02]**
+
+**Step by Step Formulation**
+
+- Define a DP function \( \text{dp}(r, g, b) \) that returns the minimum number of fights needed to reach a peaceful state from the configuration \( (r, g, b) \).
+- Use a map or multidimensional array to store already computed results for each \( (r, g, b) \) state.
+- For each state, consider all valid fight operations (RG→B, RB→G, GB→R) and recursively compute the result for the new configuration, adding one to the fight count.
+- The base case is when two of the colors are zero; in this case, return zero.
+- For each call, return and memoize the minimal value among all possible next steps.
+
+---
+
+**[THOUGHT_06_03]**
+
+**Complexity Analysis**
+- **Time Complexity**
+  - Each unique state \( (r, g, b) \) is computed at most once and stored in the DP table.
+  - The number of possible states is bounded by \( O(n^3) \), where \( n \) is the largest possible count.
+  - So the overall time complexity is \( O(n^3) \) in the worst case.
+- **Space Complexity**
+  - The DP table (map or array) requires \( O(n^3) \) space to store the results for all possible states.
+  - The recursion stack can reach a depth up to \( a + b + c \) in the worst case.
+  - So the overall space complexity is \( O(n^3) \).
+
+---
+
+**[THOUGHT_06_04]**
+
+**Strengths and Limitations**
+- **Strengths**
+  - Avoids redundant work by caching previously computed results, making it far more efficient than plain recursion.
+  - Still guarantees correctness by exploring all possible fight sequences for each configuration.
+  - Feasible for small to moderately sized input values (e.g., up to a few hundred).
+- **Limitations**
+  - Still not practical for large inputs (e.g., values near \( 2^{31} \)), as \( n^3 \) states would require too much memory and time.
+  - Does not take advantage of deeper mathematical invariants, such as parity, that could make the process even more efficient.
+  - Requires careful handling of state storage and base cases, and may have high constant factors.
+
+---
+
+---
+
+---
+
+**[CHAIN_07]**
+
+**Developing a Parity-Aware Approach**
+
+---
+
+**[THOUGHT_07_01]**
+
+**Motivation behind using this approach**
+
+- All earlier methods either explored too many states or ignored critical feasibility constraints, making them unreliable or inefficient for large inputs.  
+- Careful inspection of the fight operation reveals an invariant: the parity of the sum of any two color counts never changes because each fight reduces that sum by two.
+- Recognising this invariant suggests a direct test: a peaceful outcome in a chosen color is possible if and only if the sum of the other two colors is even; otherwise it is impossible. This insight enables a constant-time, provably correct solution.
+
+---
+
+**[THOUGHT_07_02]**
+
+**Step by Step Formulation**
+
+- Denote the initial counts by \( r, g, b \).  
+- **Target all red**  
+  - Check whether \( g + b \) is even.  
+  - If so, the minimum fights required equals \( \max(g, b) \) (each fight eliminates one pixel from both non‑target colors until both reach 0).  
+- **Target all green**  
+  - Check whether \( r + b \) is even.  
+  - If so, the minimum fights required equals \( \max(r, b) \).  
+- **Target all blue**  
+  - Check whether \( r + g \) is even.  
+  - If so, the minimum fights required equals \( \max(r, g) \).  
+- From the feasible scenarios (those whose pair‑sum is even), choose the smallest fight count.  
+- Output that minimum; the problem guarantees at least one pair‑sum is even, so the “no solution” case never occurs for valid input.
+
+---
+
+**[THOUGHT_07_03]**
+
+**Complexity Analysis**
+
+- **Time Complexity**  
+  - Evaluating each candidate color involves a constant‑time parity check and a constant‑time maximum.  
+  - Exactly three candidates are evaluated.  
+  - No loops depend on the magnitudes of \( r, g, b \).  
+  - So the overall time complexity is \( O(1) \).
+- **Space Complexity**  
+  - Only a fixed set of integer variables is needed to store counts and intermediate minima.  
+  - No recursion, dynamic arrays, or auxiliary data structures are required.  
+  - Memory usage does not scale with the magnitude of the inputs.  
+  - So the overall space complexity is \( O(1) \).
+
+---
+
+**[THOUGHT_07_04]**
+
+**Advantages over the other approaches**
+- Exploits a fundamental invariant (parity) to guarantee feasibility checks and optimal fight counts in constant time.  
+- Handles the largest possible inputs effortlessly, since neither time nor memory grows with input magnitude.  
+- Simplicity of the final formula minimises implementation errors and eases verification.
+
+---
+
+---
+
+---
+
+**[RESPONSE]**
+
+**Problem understanding and key observations**
+
+We are given three non-negative integers representing the counts of red, green, and blue pixels in Flatland. When two pixels of different colors fight, the survivor instantly transforms into the third color and the total number of pixels decreases by one. Pixels of the same color are peaceful and do not fight.
+
+The objective is to determine the minimum number of fights needed to reach a state where all remaining pixels are of the same color. If it is impossible to achieve such a state, we must output -1.
+
+**Key observations:**
+- In every fight, two colors each decrease by one, and the third color increases by one. The total number of pixels drops by one.
+- To end up with all pixels of a single color (say, all red), both of the other colors (green and blue) must reach zero *simultaneously*.
+- However, this is only possible if the sum of the other two colors is even. If it is odd, it is impossible to reach zero for both by pairs of reductions.
+- Therefore, for each possible target color, we must check this parity condition.
+
+**Approach**
+
+1. Let the initial counts be `redCount`, `greenCount`, and `blueCount`.
+2. For each possible final color (all red, all green, all blue), consider what it would take to reduce the other two colors to zero.
+   - For all red: Need both green and blue to become zero.
+   - For all green: Need both red and blue to become zero.
+   - For all blue: Need both red and green to become zero.
+3. For a given target color, the sum of the other two colors must be even. If it is not even, it is impossible to reach all pixels being that color.
+4. If the sum is even, the minimum number of required fights is the maximum of the other two color counts (since the last fight removes the remaining two pixels of different colors).
+5. Take the minimum of all feasible fight counts (over all three target colors).
+6. If none are feasible (which never happens for valid input as at least one sum is even), output -1.
+
+**Code**
+```cpp
+#include <iostream>
+#include <algorithm>
+
+/**
+ * @class PixelFightSimulator
+ * @brief Computes the minimum number of fights required to unify all pixels to one color.
+ *
+ * The class encapsulates the arithmetic needed to test each possible final color
+ * independently and record the minimal number of fights across all feasible endings.
+ */
+class PixelFightSimulator {
+public:
+    /**
+     * @brief Construct a new PixelFightSimulator.
+     * @param redCount   Initial number of red pixels.
+     * @param greenCount Initial number of green pixels.
+     * @param blueCount  Initial number of blue pixels.
+     */
+    PixelFightSimulator(long long redCount, long long greenCount, long long blueCount)
+        : redCount(redCount), greenCount(greenCount), blueCount(blueCount),
+          minimumFights(kInfinity) {}
+
+    /**
+     * @brief Compute the minimal number of fights needed to make all pixels the same color.
+     *
+     * The method considers three scenarios: ending with all red, all green, or all blue.
+     * Each scenario is feasible only when the sum of the other two colors is even.
+     *
+     * @return The minimum number of required fights.
+     */
+    long long computeMinimumFights() {
+        tryFinalColor(greenCount, blueCount); // Try ending as all red
+        tryFinalColor(redCount, blueCount);   // Try ending as all green
+        tryFinalColor(redCount, greenCount);  // Try ending as all blue
+        return minimumFights;
+    }
+
+private:
+    long long redCount;
+    long long greenCount;
+    long long blueCount;
+    long long minimumFights;
+
+    /**
+     * @brief Sentinel "infinite" value for initialization of minimumFights.
+     * @note Chosen as (1LL << 62), which is safely larger than any possible answer
+     *       under the given constraints (a, b, c ≤ 2^31).
+     */
+    static constexpr long long kInfinity = (1LL << 62);
+
+    /**
+     * @brief Consider a final-color scenario defined by two contributing color counts.
+     *
+     * If `(colorCount1 + colorCount2)` is even, the scenario is feasible. The fights
+     * needed equal `max(colorCount1, colorCount2)`. The global minimum is updated if
+     * this value is smaller.
+     *
+     * @param colorCount1 Count of the first contributing color.
+     * @param colorCount2 Count of the second contributing color.
+     */
+    void tryFinalColor(long long colorCount1, long long colorCount2) {
+        if ((colorCount1 + colorCount2) % 2 == 0) {
+            long long requiredFights = std::max(colorCount1, colorCount2);
+            minimumFights = std::min(minimumFights, requiredFights);
+        }
+    }
+};
+
+/**
+ * @brief Entry point: reads input, runs the simulator, prints the answer.
+ *
+ * @return 0 on successful execution.
+ */
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    long long redCount, greenCount, blueCount;
+    std::cin >> redCount >> greenCount >> blueCount;
+
+    PixelFightSimulator simulator(redCount, greenCount, blueCount);
+    std::cout << simulator.computeMinimumFights() << '\n';
+
+    return 0;
+}
+
+```
+
+**Code Explanation**
+
+- The solution is structured as a class, `PixelFightSimulator`, which encapsulates all logic and adheres to clean code principles and explicit naming.
+- The constructor stores the initial counts for each color and initializes `minimumFights` to a large sentinel value.
+- The `computeMinimumFights()` method tries all three possible scenarios (ending with all red, all green, or all blue), using the helper method `tryFinalColor`.
+- The `tryFinalColor` method checks whether it is possible to eliminate two colors to zero simultaneously (i.e., their sum is even). If feasible, it updates the running minimum number of fights required.
+- The `main` function reads the input, creates an instance of the simulator, runs the computation, and prints the result.
+
+**Example Walkthrough**
+
+Suppose the input is:
+
+```
+4 5 3
+```
+
+1. To end with all red:
+
+   - Sum of green and blue: \( 5 + 3 = 8 \) (even)
+   - Minimum fights needed: \( \max(5, 3) = 5 \)
+
+2. To end with all green:
+
+   - Sum of red and blue: \( 4 + 3 = 7 \) (odd)
+   - Not feasible.
+
+3. To end with all blue:
+
+   - Sum of red and green: \( 4 + 5 = 9 \) (odd)
+   - Not feasible.
+
+The only feasible scenario is ending with all red, which requires 5 fights. So the output is `5`.
+
+**Complexity Analysis**
+
+- **Time Complexity:**
+
+  - Each possible target color (three in total) is checked by a constant-time calculation.
+  - Each involves only a few arithmetic operations (addition, modulus, max, min).
+  - So the overall time complexity is \( O(1) \).
+
+- **Space Complexity:**
+
+  - Only a fixed number of variables are used regardless of the input size.
+  - No dynamic memory or complex data structures are required.
+  - So the overall space complexity is \( O(1) \).
+
+**Conclusion**
+
+This approach directly leverages the mathematical invariants of the problem—specifically, the requirement that the sum of the two non-target colors must be even for it to be possible to eliminate both. It checks all three possible scenarios, calculates the minimum number of fights efficiently, and is robust even for the largest input sizes. The solution is optimal, runs in constant time and space, and is easy to understand and maintain.
+
+---

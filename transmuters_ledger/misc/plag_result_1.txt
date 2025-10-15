@@ -1,0 +1,4 @@
+- SPOJ: COLORCAT — Magical colorful cats (easy). ([spoj.com](https://www.spoj.com/problems/COLORCAT/?utm_source=openai))
+- SPOJ: BLCATS — Magical colorful cats (hard). ([spoj.com](https://www.spoj.com/problems/BLCATS/cstart%3D10?utm_source=openai))
+- NRICH: Chameleons (classic puzzle on two-different-to-third color dynamics). ([nrich.maths.org](https://nrich.maths.org/problems/chameleons?utm_source=openai))
+- GeeksforGeeks: Check if quantities of 3 distinct colors can be converted to a single color by given merge-pair operations. ([geeksforgeeks.org](https://www.geeksforgeeks.org/check-if-quantities-of-3-distinct-colors-can-be-converted-to-a-single-color-by-given-merge-pair-operations/?utm_source=openai))

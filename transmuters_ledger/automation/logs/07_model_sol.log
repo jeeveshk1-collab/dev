@@ -1,0 +1,1113 @@
+2025-10-05 19:31:08 - __main__ - INFO - ============================================================
+2025-10-05 19:31:08 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-05 19:31:08 - __main__ - INFO - ============================================================
+2025-10-05 19:31:08 - __main__ - INFO - Command line arguments: /Users/sand1k/work/Turing/novel-codeforces/repos/utilities/repos/transmuters_ledger --model hunyuan-t1-dev-20250822 --language C++
+2025-10-05 19:31:08 - __main__ - INFO - Log file: /Users/sand1k/work/Turing/novel-codeforces/repos/utilities/repos/transmuters_ledger/automation/logs/07_model_sol.log
+2025-10-05 19:31:08 - __main__ - INFO - 🚀 Using language from command line: C++
+2025-10-05 19:31:08 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-05 19:31:08 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-05 19:31:08 - asyncio - DEBUG - Using selector: KqueueSelector
+2025-10-05 19:31:08 - __main__ - INFO - ✅ Saved prompt to: /Users/sand1k/work/Turing/novel-codeforces/repos/utilities/repos/transmuters_ledger/runs/hunyuan-t1-dev-20250822/prompt.txt
+2025-10-05 19:31:08 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 1
+2025-10-05 19:31:08 - pg_agent.utils.models - DEBUG - 🤖 Invoking hunyuan-t1-dev-20250822 with params: {'model': 'hunyuan-t1-dev-20250822', 'stream': True, 'messages': [{'role': 'user', 'content': 'You are an expert competitive programmer. Please solve the following problem:\n\n# Transmuter’s Ledger\n\nTime Limit: **1 seconds**\n\nMemory Limit: **2 MB**\n\nIn the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:\n- alpha with beta yields gamma\n- beta with gamma yields alpha\n- gamma with alpha yields beta\n\nBridging two shards of the same kind is never performed. Each bridge reduces the total number of shards by exactly 1.\n\nFor safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:\n- at most $L_{ab}$ bridges between alpha and beta\n- at most $L_{bc}$ bridges between beta and gamma\n- at most $L_{ca}$ bridges between gamma and alpha\n\nYou are given the starting numbers $A$, $B$, $C$ of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output $-1$.\n\n**Input Format:-**\n- First line: three integers $A$ $B$ $C$\n- Second line: three integers $L_{ab}$ $L_{bc}$ $L_{ca}$\n\n**Output Format:-**\n- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or $-1$ if it cannot be done.\n\n**Constraints:-**\n- $0 \\le A, B, C \\le 2^{31}$\n- $A + B + C > 0$\n- $0 \\le L_{ab}, L_{bc}, L_{ca} \\le 2^{31}$\n**Examples:-**\n - **Input:**\n```\n1 2 0\n1 1 0\n```\n\n - **Output:**\n```\n2\n```\n\n**Explanation:**\nIn the first example, starting from $(A,B,C) = (1,2,0)$ with budgets $L_{ab}=1$, $L_{bc}=1$, $L_{ca}=0$, perform:\n- Bridge alpha–beta once → $(0,1,1)$.\n- Bridge beta–gamma once → $(1,0,0)$, uniform in alpha.\nThis uses exactly the available AB and BC budgets. One bridge cannot suffice (the only possible first move AB leaves two different types), so 2 is minimal.\n\n - **Input:**\n```\n1 2 1\n0 2 0\n```\n\n - **Output:**\n```\n-1\n```\n\n**Explanation:**\nIn the second example, only beta–gamma bridges are allowed $(L_{ab}=0, L_{ca}=0)$. Check each possible final type:\n- All alpha would require exactly $(B+C)/2 = 1.5$ beta–gamma bridges (not an integer) → impossible by parity.\n- All beta would require $(A+C)/2 = 1$ gamma–alpha bridge, but $L_{ca}=0$ → impossible.\n- All gamma would require $(A+B)/2 = 1.5$ alpha–beta bridges (non-integer and $L_{ab}=0$) → impossible.\nHence no sequence can reach a uniform rack, so the answer is −1.\n\nFirst analyze the problem, then provide your solution in C++. Consider edge cases, time complexity, and space complexity. Make sure your solution handles all constraints mentioned in the problem. Your final solution should be a complete, compilable C++ program.'}], 'max_tokens': 64000, 'temperature': 0.7, 'top_p': 0.8, 'extra_body': {'top_k': 20, 'beam_size': 1, 'repetition_penalty': 1.05, 'repetition_ngram': 16, 'repetition_patiences': 16}}
+2025-10-05 19:31:08 - openai._base_client - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-0b674ca4-ade5-4b86-864f-0d76b66133f6', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert competitive programmer. Please solve the following problem:\n\n# Transmuter’s Ledger\n\nTime Limit: **1 seconds**\n\nMemory Limit: **2 MB**\n\nIn the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:\n- alpha with beta yields gamma\n- beta with gamma yields alpha\n- gamma with alpha yields beta\n\nBridging two shards of the same kind is never performed. Each bridge reduces the total number of shards by exactly 1.\n\nFor safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:\n- at most $L_{ab}$ bridges between alpha and beta\n- at most $L_{bc}$ bridges between beta and gamma\n- at most $L_{ca}$ bridges between gamma and alpha\n\nYou are given the starting numbers $A$, $B$, $C$ of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output $-1$.\n\n**Input Format:-**\n- First line: three integers $A$ $B$ $C$\n- Second line: three integers $L_{ab}$ $L_{bc}$ $L_{ca}$\n\n**Output Format:-**\n- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or $-1$ if it cannot be done.\n\n**Constraints:-**\n- $0 \\le A, B, C \\le 2^{31}$\n- $A + B + C > 0$\n- $0 \\le L_{ab}, L_{bc}, L_{ca} \\le 2^{31}$\n**Examples:-**\n - **Input:**\n```\n1 2 0\n1 1 0\n```\n\n - **Output:**\n```\n2\n```\n\n**Explanation:**\nIn the first example, starting from $(A,B,C) = (1,2,0)$ with budgets $L_{ab}=1$, $L_{bc}=1$, $L_{ca}=0$, perform:\n- Bridge alpha–beta once → $(0,1,1)$.\n- Bridge beta–gamma once → $(1,0,0)$, uniform in alpha.\nThis uses exactly the available AB and BC budgets. One bridge cannot suffice (the only possible first move AB leaves two different types), so 2 is minimal.\n\n - **Input:**\n```\n1 2 1\n0 2 0\n```\n\n - **Output:**\n```\n-1\n```\n\n**Explanation:**\nIn the second example, only beta–gamma bridges are allowed $(L_{ab}=0, L_{ca}=0)$. Check each possible final type:\n- All alpha would require exactly $(B+C)/2 = 1.5$ beta–gamma bridges (not an integer) → impossible by parity.\n- All beta would require $(A+C)/2 = 1$ gamma–alpha bridge, but $L_{ca}=0$ → impossible.\n- All gamma would require $(A+B)/2 = 1.5$ alpha–beta bridges (non-integer and $L_{ab}=0$) → impossible.\nHence no sequence can reach a uniform rack, so the answer is −1.\n\nFirst analyze the problem, then provide your solution in C++. Consider edge cases, time complexity, and space complexity. Make sure your solution handles all constraints mentioned in the problem. Your final solution should be a complete, compilable C++ program.'}], 'model': 'hunyuan-t1-dev-20250822', 'max_tokens': 64000, 'stream': True, 'temperature': 0.7, 'top_p': 0.8}, 'extra_json': {'top_k': 20, 'beam_size': 1, 'repetition_penalty': 1.05, 'repetition_ngram': 16, 'repetition_patiences': 16}}
+2025-10-05 19:31:08 - openai._base_client - DEBUG - Sending HTTP Request: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions
+2025-10-05 19:31:08 - httpcore.connection - DEBUG - connect_tcp.started host='api.hunyuan.cloud.tencent.com' port=443 local_address=None timeout=600.0 socket_options=None
+2025-10-05 19:31:08 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x1134508d0>
+2025-10-05 19:31:08 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x111fef6e0> server_hostname='api.hunyuan.cloud.tencent.com' timeout=600.0
+2025-10-05 19:31:08 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x11218a850>
+2025-10-05 19:31:08 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-05 19:31:08 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-10-05 19:31:08 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-05 19:31:08 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-10-05 19:31:08 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-05 19:31:10 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Sun, 05 Oct 2025 15:31:12 GMT'), (b'Content-Type', b'text/event-stream'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Cache-Control', b'no-cache'), (b'X-Request-Id', b'52e7c252-1329-4756-aad6-0fcd8efb50e1'), (b'X-Trace-Id', b'eac947f64e1917c49446e9610f13f3ac')])
+2025-10-05 19:31:10 - httpx - INFO - HTTP Request: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-05 19:31:10 - openai._base_client - DEBUG - HTTP Response: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions "200 OK" Headers({'date': 'Sun, 05 Oct 2025 15:31:12 GMT', 'content-type': 'text/event-stream', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'cache-control': 'no-cache', 'x-request-id': '52e7c252-1329-4756-aad6-0fcd8efb50e1', 'x-trace-id': 'eac947f64e1917c49446e9610f13f3ac'})
+2025-10-05 19:31:10 - openai._base_client - DEBUG - request_id: 52e7c252-1329-4756-aad6-0fcd8efb50e1
+2025-10-05 19:31:10 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-05 19:35:46 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-10-05 19:35:46 - httpcore.http11 - DEBUG - response_closed.started
+2025-10-05 19:35:46 - httpcore.http11 - DEBUG - response_closed.complete
+2025-10-05 19:35:46 - __main__ - INFO - ✅ Saved code to: /Users/sand1k/work/Turing/novel-codeforces/repos/utilities/repos/transmuters_ledger/runs/hunyuan-t1-dev-20250822/run_01.cpp
+2025-10-05 19:35:46 - __main__ - INFO - ✅ Saved reasoning to: /Users/sand1k/work/Turing/novel-codeforces/repos/utilities/repos/transmuters_ledger/automation/runs/hunyuan-t1-dev-20250822/run_01.reasoning.md
+2025-10-05 19:35:46 - __main__ - INFO - ✅ Streamed response to: /Users/sand1k/work/Turing/novel-codeforces/repos/utilities/repos/transmuters_ledger/automation/runs/hunyuan-t1-dev-20250822/run_01.md
+2025-10-05 19:35:46 - __main__ - INFO - ✅ All model generations completed successfully!
+2025-10-05 19:35:46 - __main__ - INFO - ============================================================
+2025-10-15 23:04:56 - __main__ - INFO - ============================================================
+2025-10-15 23:04:56 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:04:56 - __main__ - INFO - ============================================================
+2025-10-15 23:04:56 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822
+2025-10-15 23:04:56 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:04:56 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:04:56 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:04:57 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:04:57 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:04:57 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:04:57 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:04:57 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:04:57 - __main__ - ERROR - ============================================================
+2025-10-15 23:04:57 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:04:57 - __main__ - ERROR - ============================================================
+2025-10-15 23:04:57 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:06:59 - __main__ - INFO - ============================================================
+2025-10-15 23:06:59 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:06:59 - __main__ - INFO - ============================================================
+2025-10-15 23:06:59 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822
+2025-10-15 23:06:59 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:06:59 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:06:59 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:06:59 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:06:59 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:06:59 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:06:59 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:06:59 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:06:59 - __main__ - ERROR - ============================================================
+2025-10-15 23:06:59 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:06:59 - __main__ - ERROR - ============================================================
+2025-10-15 23:06:59 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:09:20 - __main__ - INFO - ============================================================
+2025-10-15 23:09:20 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:09:20 - __main__ - INFO - ============================================================
+2025-10-15 23:09:20 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822
+2025-10-15 23:09:20 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:09:20 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:09:20 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:09:21 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:09:21 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:09:21 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:09:21 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:09:21 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:09:21 - __main__ - ERROR - ============================================================
+2025-10-15 23:09:21 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:09:21 - __main__ - ERROR - ============================================================
+2025-10-15 23:09:21 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:35:08 - __main__ - INFO - ============================================================
+2025-10-15 23:35:08 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:35:08 - __main__ - INFO - ============================================================
+2025-10-15 23:35:08 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822
+2025-10-15 23:35:08 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:35:08 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:35:08 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:35:09 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:35:09 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:35:09 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:35:09 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:35:09 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:35:09 - __main__ - ERROR - ============================================================
+2025-10-15 23:35:09 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:35:09 - __main__ - ERROR - ============================================================
+2025-10-15 23:35:09 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:35:38 - __main__ - INFO - ============================================================
+2025-10-15 23:35:38 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:35:38 - __main__ - INFO - ============================================================
+2025-10-15 23:35:38 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822 --log-level debug
+2025-10-15 23:35:38 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:35:38 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:35:38 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:35:39 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:35:39 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:35:39 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:35:39 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:35:39 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:35:39 - __main__ - ERROR - ============================================================
+2025-10-15 23:35:39 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:35:39 - __main__ - ERROR - ============================================================
+2025-10-15 23:35:39 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:35:53 - __main__ - INFO - ============================================================
+2025-10-15 23:35:53 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:35:53 - __main__ - INFO - ============================================================
+2025-10-15 23:35:53 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822 --log-level info
+2025-10-15 23:35:53 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:35:53 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:35:53 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:35:54 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:35:54 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:35:54 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:35:54 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:35:54 - __main__ - ERROR - ============================================================
+2025-10-15 23:35:54 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:35:54 - __main__ - ERROR - ============================================================
+2025-10-15 23:35:54 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:36:15 - __main__ - INFO - ============================================================
+2025-10-15 23:36:15 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:36:15 - __main__ - INFO - ============================================================
+2025-10-15 23:36:15 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822
+2025-10-15 23:36:15 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:36:15 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:36:15 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:36:15 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:36:15 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:36:15 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:36:15 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:36:15 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:36:15 - __main__ - ERROR - ============================================================
+2025-10-15 23:36:15 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:36:15 - __main__ - ERROR - ============================================================
+2025-10-15 23:36:15 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:36:42 - __main__ - INFO - ============================================================
+2025-10-15 23:36:42 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:36:42 - __main__ - INFO - ============================================================
+2025-10-15 23:36:42 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822 --log-level debug
+2025-10-15 23:36:42 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:36:42 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:36:42 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:36:42 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:36:42 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:36:42 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:36:42 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:36:42 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:36:42 - __main__ - ERROR - ============================================================
+2025-10-15 23:36:42 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:36:42 - __main__ - ERROR - ============================================================
+2025-10-15 23:36:42 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:36:58 - __main__ - INFO - ============================================================
+2025-10-15 23:36:58 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:36:58 - __main__ - INFO - ============================================================
+2025-10-15 23:36:58 - __main__ - INFO - Command line arguments: --model claude-sonnet-4-20250514 --num 1
+2025-10-15 23:36:58 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:36:58 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:36:58 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: claude-sonnet-4-20250514
+2025-10-15 23:36:58 - __main__ - INFO - ✅ Configured model: claude-sonnet-4-20250514
+2025-10-15 23:36:58 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:36:58 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\claude-sonnet-4-20250514\prompt.txt
+2025-10-15 23:36:58 - __main__ - INFO - 📋 Model claude-sonnet-4-20250514 will generate 1 solutions: run numbers 1
+2025-10-15 23:36:58 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:36:58 - __main__ - ERROR - ============================================================
+2025-10-15 23:36:58 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:36:58 - __main__ - ERROR - ============================================================
+2025-10-15 23:36:58 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:37:17 - __main__ - INFO - ============================================================
+2025-10-15 23:37:17 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:37:17 - __main__ - INFO - ============================================================
+2025-10-15 23:37:17 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822 --num 1 --log-level debug
+2025-10-15 23:37:17 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:37:17 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:37:17 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:37:18 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:37:18 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:37:18 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:37:18 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:37:18 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:37:18 - __main__ - ERROR - ============================================================
+2025-10-15 23:37:18 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:37:18 - __main__ - ERROR - ============================================================
+2025-10-15 23:37:18 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:38:47 - __main__ - INFO - ============================================================
+2025-10-15 23:38:47 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:38:47 - __main__ - INFO - ============================================================
+2025-10-15 23:38:47 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822 --num 1 --log-level info
+2025-10-15 23:38:47 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:38:47 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:38:47 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:38:48 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:38:48 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:38:48 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:38:48 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:38:48 - __main__ - ERROR - ============================================================
+2025-10-15 23:38:48 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:38:48 - __main__ - ERROR - ============================================================
+2025-10-15 23:38:48 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:39:14 - __main__ - INFO - ============================================================
+2025-10-15 23:39:14 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:39:14 - __main__ - INFO - ============================================================
+2025-10-15 23:39:14 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822 --num 1
+2025-10-15 23:39:14 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:39:14 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:39:14 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:39:15 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:39:15 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:39:15 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:39:15 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:39:15 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:39:15 - __main__ - ERROR - ============================================================
+2025-10-15 23:39:15 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:39:15 - __main__ - ERROR - ============================================================
+2025-10-15 23:39:15 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:44:37 - __main__ - INFO - ============================================================
+2025-10-15 23:44:37 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:44:37 - __main__ - INFO - ============================================================
+2025-10-15 23:44:37 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822
+2025-10-15 23:44:37 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:44:37 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:44:37 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:44:37 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:44:37 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:44:37 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:44:37 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:44:37 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:44:37 - __main__ - ERROR - ============================================================
+2025-10-15 23:44:37 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:44:37 - __main__ - ERROR - ============================================================
+2025-10-15 23:44:37 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:44:51 - __main__ - INFO - ============================================================
+2025-10-15 23:44:51 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:44:51 - __main__ - INFO - ============================================================
+2025-10-15 23:44:51 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822 --log-level info --num 1
+2025-10-15 23:44:51 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:44:51 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:44:51 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:44:51 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:44:51 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:44:51 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:44:51 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:44:51 - __main__ - ERROR - ============================================================
+2025-10-15 23:44:51 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:44:51 - __main__ - ERROR - ============================================================
+2025-10-15 23:44:51 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:46:07 - __main__ - INFO - ============================================================
+2025-10-15 23:46:07 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:46:07 - __main__ - INFO - ============================================================
+2025-10-15 23:46:07 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822
+2025-10-15 23:46:07 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:46:07 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:46:07 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:46:07 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:46:07 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:46:07 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:46:07 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 2
+2025-10-15 23:46:07 - pg_agent.utils.models - DEBUG - 🤖 Invoking hunyuan-t1-dev-20250822 with params: {'model': 'hunyuan-t1-dev-20250822', 'stream': True, 'messages': [{'role': 'user', 'content': 'You are an expert competitive programmer. Please solve the following problem:\n\n# Transmuter’s Ledger\n\nTime Limit: **1 seconds**\n\nMemory Limit: **2 MB**\n\nIn the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:\n- alpha with beta yields gamma\n- beta with gamma yields alpha\n- gamma with alpha yields beta\n\nBridging two shards of the same kind is never performed. Each bridge reduces the total number of shards by exactly 1.\n\nFor safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:\n- at most $L_{ab}$ bridges between alpha and beta\n- at most $L_{bc}$ bridges between beta and gamma\n- at most $L_{ca}$ bridges between gamma and alpha\n\nYou are given the starting numbers $A$, $B$, $C$ of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output $-1$.\n\n**Input Format:-**\n- First line: three integers $A$ $B$ $C$\n- Second line: three integers $L_{ab}$ $L_{bc}$ $L_{ca}$\n\n**Output Format:-**\n- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or $-1$ if it cannot be done.\n\n**Constraints:-**\n- $0 \\le A, B, C \\le 2^{31}$\n- $A + B + C > 0$\n- $0 \\le L_{ab}, L_{bc}, L_{ca} \\le 2^{31}$\n**Examples:-**\n - **Input:**\n```\n1 2 0\n1 1 0\n```\n\n - **Output:**\n```\n2\n```\n\n**Explanation:**\nIn the first example, starting from $(A,B,C) = (1,2,0)$ with budgets $L_{ab}=1$, $L_{bc}=1$, $L_{ca}=0$, perform:\n- Bridge alpha–beta once → $(0,1,1)$.\n- Bridge beta–gamma once → $(1,0,0)$, uniform in alpha.\nThis uses exactly the available AB and BC budgets. One bridge cannot suffice (the only possible first move AB leaves two different types), so 2 is minimal.\n\n - **Input:**\n```\n1 2 1\n0 2 0\n```\n\n - **Output:**\n```\n-1\n```\n\n**Explanation:**\nIn the second example, only beta–gamma bridges are allowed $(L_{ab}=0, L_{ca}=0)$. Check each possible final type:\n- All alpha would require exactly $(B+C)/2 = 1.5$ beta–gamma bridges (not an integer) → impossible by parity.\n- All beta would require $(A+C)/2 = 1$ gamma–alpha bridge, but $L_{ca}=0$ → impossible.\n- All gamma would require $(A+B)/2 = 1.5$ alpha–beta bridges (non-integer and $L_{ab}=0$) → impossible.\nHence no sequence can reach a uniform rack, so the answer is −1.\n\nFirst analyze the problem, then provide your solution in C++. Consider edge cases, time complexity, and space complexity. Make sure your solution handles all constraints mentioned in the problem. Your final solution should be a complete, compilable C++ program.'}], 'max_tokens': 64000, 'temperature': 0.7, 'top_p': 0.8, 'extra_body': {'top_k': 20, 'beam_size': 1, 'repetition_penalty': 1.05, 'repetition_ngram': 16, 'repetition_patiences': 16}}
+2025-10-15 23:46:07 - openai._base_client - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-44bbc088-7cbf-4e44-b146-c613c2dcbfcb', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert competitive programmer. Please solve the following problem:\n\n# Transmuter’s Ledger\n\nTime Limit: **1 seconds**\n\nMemory Limit: **2 MB**\n\nIn the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:\n- alpha with beta yields gamma\n- beta with gamma yields alpha\n- gamma with alpha yields beta\n\nBridging two shards of the same kind is never performed. Each bridge reduces the total number of shards by exactly 1.\n\nFor safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:\n- at most $L_{ab}$ bridges between alpha and beta\n- at most $L_{bc}$ bridges between beta and gamma\n- at most $L_{ca}$ bridges between gamma and alpha\n\nYou are given the starting numbers $A$, $B$, $C$ of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output $-1$.\n\n**Input Format:-**\n- First line: three integers $A$ $B$ $C$\n- Second line: three integers $L_{ab}$ $L_{bc}$ $L_{ca}$\n\n**Output Format:-**\n- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or $-1$ if it cannot be done.\n\n**Constraints:-**\n- $0 \\le A, B, C \\le 2^{31}$\n- $A + B + C > 0$\n- $0 \\le L_{ab}, L_{bc}, L_{ca} \\le 2^{31}$\n**Examples:-**\n - **Input:**\n```\n1 2 0\n1 1 0\n```\n\n - **Output:**\n```\n2\n```\n\n**Explanation:**\nIn the first example, starting from $(A,B,C) = (1,2,0)$ with budgets $L_{ab}=1$, $L_{bc}=1$, $L_{ca}=0$, perform:\n- Bridge alpha–beta once → $(0,1,1)$.\n- Bridge beta–gamma once → $(1,0,0)$, uniform in alpha.\nThis uses exactly the available AB and BC budgets. One bridge cannot suffice (the only possible first move AB leaves two different types), so 2 is minimal.\n\n - **Input:**\n```\n1 2 1\n0 2 0\n```\n\n - **Output:**\n```\n-1\n```\n\n**Explanation:**\nIn the second example, only beta–gamma bridges are allowed $(L_{ab}=0, L_{ca}=0)$. Check each possible final type:\n- All alpha would require exactly $(B+C)/2 = 1.5$ beta–gamma bridges (not an integer) → impossible by parity.\n- All beta would require $(A+C)/2 = 1$ gamma–alpha bridge, but $L_{ca}=0$ → impossible.\n- All gamma would require $(A+B)/2 = 1.5$ alpha–beta bridges (non-integer and $L_{ab}=0$) → impossible.\nHence no sequence can reach a uniform rack, so the answer is −1.\n\nFirst analyze the problem, then provide your solution in C++. Consider edge cases, time complexity, and space complexity. Make sure your solution handles all constraints mentioned in the problem. Your final solution should be a complete, compilable C++ program.'}], 'model': 'hunyuan-t1-dev-20250822', 'max_tokens': 64000, 'stream': True, 'temperature': 0.7, 'top_p': 0.8}, 'extra_json': {'top_k': 20, 'beam_size': 1, 'repetition_penalty': 1.05, 'repetition_ngram': 16, 'repetition_patiences': 16}}
+2025-10-15 23:46:07 - openai._base_client - DEBUG - Sending HTTP Request: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions
+2025-10-15 23:46:08 - httpcore.connection - DEBUG - connect_tcp.started host='api.hunyuan.cloud.tencent.com' port=443 local_address=None timeout=600.0 socket_options=None
+2025-10-15 23:46:08 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002992CFFA270>
+2025-10-15 23:46:08 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000002992CFBBCF0> server_hostname='api.hunyuan.cloud.tencent.com' timeout=600.0
+2025-10-15 23:46:08 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002992CEFB890>
+2025-10-15 23:46:08 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-15 23:46:08 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-10-15 23:46:08 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-15 23:46:08 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-10-15 23:46:08 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-15 23:46:09 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 15 Oct 2025 18:16:10 GMT'), (b'Content-Type', b'text/event-stream'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Cache-Control', b'no-cache'), (b'X-Request-Id', b'81ef1e4e-535e-4edc-bcc3-e13a2705619b'), (b'X-Trace-Id', b'6cc54c4c1b0655135d2d57359b2b3ae1')])
+2025-10-15 23:46:09 - httpx - INFO - HTTP Request: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-15 23:46:09 - openai._base_client - DEBUG - HTTP Response: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions "200 OK" Headers({'date': 'Wed, 15 Oct 2025 18:16:10 GMT', 'content-type': 'text/event-stream', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'cache-control': 'no-cache', 'x-request-id': '81ef1e4e-535e-4edc-bcc3-e13a2705619b', 'x-trace-id': '6cc54c4c1b0655135d2d57359b2b3ae1'})
+2025-10-15 23:46:09 - openai._base_client - DEBUG - request_id: 81ef1e4e-535e-4edc-bcc3-e13a2705619b
+2025-10-15 23:46:09 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-15 23:49:53 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-10-15 23:49:53 - httpcore.http11 - DEBUG - response_closed.started
+2025-10-15 23:49:53 - httpcore.http11 - DEBUG - response_closed.complete
+2025-10-15 23:49:53 - __main__ - INFO - ✅ Saved code to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\run_02.cpp
+2025-10-15 23:49:53 - __main__ - INFO - ✅ Saved reasoning to: J:\LLM\projects\transmuters_ledger-main\automation\runs\hunyuan-t1-dev-20250822\run_02.reasoning.md
+2025-10-15 23:49:53 - __main__ - INFO - ✅ Streamed response to: J:\LLM\projects\transmuters_ledger-main\automation\runs\hunyuan-t1-dev-20250822\run_02.md
+2025-10-15 23:49:53 - __main__ - INFO - ✅ All model generations completed successfully!
+2025-10-15 23:49:53 - __main__ - INFO - ============================================================
+2025-10-15 23:53:21 - __main__ - INFO - ============================================================
+2025-10-15 23:53:21 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:53:21 - __main__ - INFO - ============================================================
+2025-10-15 23:53:21 - __main__ - INFO - Command line arguments: J:\LLM\projects\transmuters_ledger-main --model qwen3-coder-480b-a35b-instruct --num 1
+2025-10-15 23:53:21 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:53:21 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:53:21 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: qwen3-coder-480b-a35b-instruct
+2025-10-15 23:53:21 - __main__ - INFO - ✅ Configured model: qwen3-coder-480b-a35b-instruct
+2025-10-15 23:53:21 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:53:21 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\qwen3-coder-480b-a35b-instruct\prompt.txt
+2025-10-15 23:53:21 - __main__ - INFO - 📋 Model qwen3-coder-480b-a35b-instruct will generate 1 solutions: run numbers 1
+2025-10-15 23:53:21 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:53:21 - __main__ - ERROR - ============================================================
+2025-10-15 23:53:21 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:53:21 - __main__ - ERROR - ============================================================
+2025-10-15 23:53:21 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:53:32 - __main__ - INFO - ============================================================
+2025-10-15 23:53:32 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:53:32 - __main__ - INFO - ============================================================
+2025-10-15 23:53:32 - __main__ - INFO - Command line arguments: J:\LLM\projects\transmuters_ledger-main --model qwen3-235b-a22b-thinking-2507 --num 1
+2025-10-15 23:53:32 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:53:32 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:53:32 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: qwen3-235b-a22b-thinking-2507
+2025-10-15 23:53:32 - __main__ - INFO - ✅ Configured model: qwen3-235b-a22b-thinking-2507
+2025-10-15 23:53:32 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:53:32 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\qwen3-235b-a22b-thinking-2507\prompt.txt
+2025-10-15 23:53:32 - __main__ - INFO - 📋 Model qwen3-235b-a22b-thinking-2507 will generate 1 solutions: run numbers 1
+2025-10-15 23:53:32 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:53:32 - __main__ - ERROR - ============================================================
+2025-10-15 23:53:32 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:53:32 - __main__ - ERROR - ============================================================
+2025-10-15 23:53:32 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:53:47 - __main__ - INFO - ============================================================
+2025-10-15 23:53:47 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:53:47 - __main__ - INFO - ============================================================
+2025-10-15 23:53:47 - __main__ - INFO - Command line arguments: J:\LLM\projects\transmuters_ledger-main --model doubao-seed-1-6-thinking-250715 --num 1
+2025-10-15 23:53:47 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:53:47 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:53:47 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: doubao-seed-1-6-thinking-250715
+2025-10-15 23:53:48 - __main__ - INFO - ✅ Configured model: doubao-seed-1-6-thinking-250715
+2025-10-15 23:53:48 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:53:48 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\doubao-seed-1-6-thinking-250715\prompt.txt
+2025-10-15 23:53:48 - __main__ - INFO - 📋 Model doubao-seed-1-6-thinking-250715 will generate 1 solutions: run numbers 1
+2025-10-15 23:53:48 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:53:48 - __main__ - ERROR - ============================================================
+2025-10-15 23:53:48 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:53:48 - __main__ - ERROR - ============================================================
+2025-10-15 23:53:48 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:03 - __main__ - INFO - ============================================================
+2025-10-15 23:54:03 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:54:03 - __main__ - INFO - ============================================================
+2025-10-15 23:54:03 - __main__ - INFO - Command line arguments: J:\LLM\projects\transmuters_ledger-main --model hunyuan-t1-latest --num 1
+2025-10-15 23:54:03 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:03 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:54:03 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-latest
+2025-10-15 23:54:04 - __main__ - INFO - ✅ Configured model: hunyuan-t1-latest
+2025-10-15 23:54:04 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:54:04 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-latest\prompt.txt
+2025-10-15 23:54:04 - __main__ - INFO - 📋 Model hunyuan-t1-latest will generate 1 solutions: run numbers 2
+2025-10-15 23:54:04 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:54:04 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:04 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:54:04 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:04 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:17 - __main__ - INFO - ============================================================
+2025-10-15 23:54:17 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:54:17 - __main__ - INFO - ============================================================
+2025-10-15 23:54:17 - __main__ - INFO - Command line arguments: J:\LLM\projects\transmuters_ledger-main --model hunyuan-turbos-latest --num 1
+2025-10-15 23:54:17 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:17 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:54:17 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-turbos-latest
+2025-10-15 23:54:17 - __main__ - INFO - ✅ Configured model: hunyuan-turbos-latest
+2025-10-15 23:54:17 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:54:17 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-turbos-latest\prompt.txt
+2025-10-15 23:54:17 - __main__ - INFO - 📋 Model hunyuan-turbos-latest will generate 1 solutions: run numbers 2
+2025-10-15 23:54:17 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:54:17 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:17 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:54:17 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:17 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:23 - __main__ - INFO - ============================================================
+2025-10-15 23:54:23 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:54:23 - __main__ - INFO - ============================================================
+2025-10-15 23:54:23 - __main__ - INFO - Command line arguments: J:\LLM\projects\transmuters_ledger-main --model hunyuan-t1-dev-20250822 --num 1
+2025-10-15 23:54:23 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:23 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:54:23 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-15 23:54:23 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-15 23:54:23 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:54:23 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-15 23:54:23 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 3
+2025-10-15 23:54:23 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:54:23 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:23 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:54:23 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:23 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:27 - __main__ - INFO - ============================================================
+2025-10-15 23:54:27 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:54:27 - __main__ - INFO - ============================================================
+2025-10-15 23:54:27 - __main__ - INFO - Command line arguments: J:\LLM\projects\transmuters_ledger-main --model o3 --num 1
+2025-10-15 23:54:27 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:27 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:54:27 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: o3
+2025-10-15 23:54:27 - __main__ - INFO - ✅ Configured model: o3
+2025-10-15 23:54:27 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:54:27 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\o3\prompt.txt
+2025-10-15 23:54:27 - __main__ - INFO - 📋 Model o3 will generate 1 solutions: run numbers 1
+2025-10-15 23:54:27 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:54:27 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:27 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:54:27 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:27 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:31 - __main__ - INFO - ============================================================
+2025-10-15 23:54:31 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:54:31 - __main__ - INFO - ============================================================
+2025-10-15 23:54:31 - __main__ - INFO - Command line arguments: J:\LLM\projects\transmuters_ledger-main --model claude-opus-4-20250514 --num 1
+2025-10-15 23:54:31 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:31 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:54:31 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: claude-opus-4-20250514
+2025-10-15 23:54:32 - __main__ - INFO - ✅ Configured model: claude-opus-4-20250514
+2025-10-15 23:54:32 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:54:32 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\claude-opus-4-20250514\prompt.txt
+2025-10-15 23:54:32 - __main__ - INFO - 📋 Model claude-opus-4-20250514 will generate 1 solutions: run numbers 1
+2025-10-15 23:54:32 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:54:32 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:32 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:54:32 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:32 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:37 - __main__ - INFO - ============================================================
+2025-10-15 23:54:37 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:54:37 - __main__ - INFO - ============================================================
+2025-10-15 23:54:37 - __main__ - INFO - Command line arguments: J:\LLM\projects\transmuters_ledger-main --model claude-opus-4-1-20250805 --num 1
+2025-10-15 23:54:37 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:37 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:54:37 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: claude-opus-4-1-20250805
+2025-10-15 23:54:37 - __main__ - INFO - ✅ Configured model: claude-opus-4-1-20250805
+2025-10-15 23:54:37 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:54:37 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\claude-opus-4-1-20250805\prompt.txt
+2025-10-15 23:54:37 - __main__ - INFO - 📋 Model claude-opus-4-1-20250805 will generate 1 solutions: run numbers 1
+2025-10-15 23:54:37 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:54:37 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:37 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:54:37 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:37 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:41 - __main__ - INFO - ============================================================
+2025-10-15 23:54:41 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:54:41 - __main__ - INFO - ============================================================
+2025-10-15 23:54:41 - __main__ - INFO - Command line arguments: J:\LLM\projects\transmuters_ledger-main --model claude-sonnet-4-20250514 --num 1
+2025-10-15 23:54:41 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:41 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:54:41 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: claude-sonnet-4-20250514
+2025-10-15 23:54:41 - __main__ - INFO - ✅ Configured model: claude-sonnet-4-20250514
+2025-10-15 23:54:41 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:54:41 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\claude-sonnet-4-20250514\prompt.txt
+2025-10-15 23:54:41 - __main__ - INFO - 📋 Model claude-sonnet-4-20250514 will generate 1 solutions: run numbers 1
+2025-10-15 23:54:41 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:54:41 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:41 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:54:41 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:41 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:45 - __main__ - INFO - ============================================================
+2025-10-15 23:54:45 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-15 23:54:45 - __main__ - INFO - ============================================================
+2025-10-15 23:54:45 - __main__ - INFO - Command line arguments: J:\LLM\projects\transmuters_ledger-main --model gemini-2.5-pro --num 1
+2025-10-15 23:54:45 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-15 23:54:45 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-15 23:54:45 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: gemini-2.5-pro
+2025-10-15 23:54:45 - __main__ - INFO - ✅ Configured model: gemini-2.5-pro
+2025-10-15 23:54:45 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-15 23:54:45 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\gemini-2.5-pro\prompt.txt
+2025-10-15 23:54:45 - __main__ - INFO - 📋 Model gemini-2.5-pro will generate 1 solutions: run numbers 1
+2025-10-15 23:54:45 - __main__ - ERROR - ❌ Execution error:
+2025-10-15 23:54:45 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:45 - __main__ - ERROR - Traceback (most recent call last):
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 394, in main
+    asyncio.run(generate_code_async(llm_configs, problem_text, args.num, problem_paths, logger, language))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "J:\LLM\pg_agent-main\pg_agent-main\07_model_sol.py", line 243, in generate_code_async
+    print(f"  Code     → {relative_problem_dir}/runs/<model_name>/run_<num>.{file_ext}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 11: character maps to <undefined>
+
+2025-10-15 23:54:45 - __main__ - ERROR - ============================================================
+2025-10-15 23:54:45 - __main__ - ERROR - Session ended with error. Check log file for details: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-16 00:09:53 - __main__ - INFO - ============================================================
+2025-10-16 00:09:53 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-16 00:09:53 - __main__ - INFO - ============================================================
+2025-10-16 00:09:53 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822
+2025-10-16 00:09:53 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger-main\automation\logs\07_model_sol.log
+2025-10-16 00:09:53 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-16 00:09:53 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-16 00:09:54 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-16 00:09:54 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-16 00:09:54 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-16 00:09:54 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 3
+2025-10-16 00:09:54 - pg_agent.utils.models - DEBUG - 🤖 Invoking hunyuan-t1-dev-20250822 with params: {'model': 'hunyuan-t1-dev-20250822', 'stream': True, 'messages': [{'role': 'user', 'content': 'You are an expert competitive programmer. Please solve the following problem:\n\n# Transmuter’s Ledger\n\nTime Limit: **1 seconds**\n\nMemory Limit: **2 MB**\n\nIn the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:\n- alpha with beta yields gamma\n- beta with gamma yields alpha\n- gamma with alpha yields beta\n\nBridging two shards of the same kind is never performed. Each bridge reduces the total number of shards by exactly 1.\n\nFor safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:\n- at most $L_{ab}$ bridges between alpha and beta\n- at most $L_{bc}$ bridges between beta and gamma\n- at most $L_{ca}$ bridges between gamma and alpha\n\nYou are given the starting numbers $A$, $B$, $C$ of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output $-1$.\n\n**Input Format:-**\n- First line: three integers $A$ $B$ $C$\n- Second line: three integers $L_{ab}$ $L_{bc}$ $L_{ca}$\n\n**Output Format:-**\n- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or $-1$ if it cannot be done.\n\n**Constraints:-**\n- $0 \\le A, B, C \\le 2^{31}$\n- $A + B + C > 0$\n- $0 \\le L_{ab}, L_{bc}, L_{ca} \\le 2^{31}$\n**Examples:-**\n - **Input:**\n```\n1 2 0\n1 1 0\n```\n\n - **Output:**\n```\n2\n```\n\n**Explanation:**\nIn the first example, starting from $(A,B,C) = (1,2,0)$ with budgets $L_{ab}=1$, $L_{bc}=1$, $L_{ca}=0$, perform:\n- Bridge alpha–beta once → $(0,1,1)$.\n- Bridge beta–gamma once → $(1,0,0)$, uniform in alpha.\nThis uses exactly the available AB and BC budgets. One bridge cannot suffice (the only possible first move AB leaves two different types), so 2 is minimal.\n\n - **Input:**\n```\n1 2 1\n0 2 0\n```\n\n - **Output:**\n```\n-1\n```\n\n**Explanation:**\nIn the second example, only beta–gamma bridges are allowed $(L_{ab}=0, L_{ca}=0)$. Check each possible final type:\n- All alpha would require exactly $(B+C)/2 = 1.5$ beta–gamma bridges (not an integer) → impossible by parity.\n- All beta would require $(A+C)/2 = 1$ gamma–alpha bridge, but $L_{ca}=0$ → impossible.\n- All gamma would require $(A+B)/2 = 1.5$ alpha–beta bridges (non-integer and $L_{ab}=0$) → impossible.\nHence no sequence can reach a uniform rack, so the answer is −1.\n\nFirst analyze the problem, then provide your solution in C++. Consider edge cases, time complexity, and space complexity. Make sure your solution handles all constraints mentioned in the problem. Your final solution should be a complete, compilable C++ program.'}], 'max_tokens': 64000, 'temperature': 0.7, 'top_p': 0.8, 'extra_body': {'top_k': 20, 'beam_size': 1, 'repetition_penalty': 1.05, 'repetition_ngram': 16, 'repetition_patiences': 16}}
+2025-10-16 00:09:54 - openai._base_client - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-b848b393-752a-477c-b306-bf9b873d4a42', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert competitive programmer. Please solve the following problem:\n\n# Transmuter’s Ledger\n\nTime Limit: **1 seconds**\n\nMemory Limit: **2 MB**\n\nIn the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:\n- alpha with beta yields gamma\n- beta with gamma yields alpha\n- gamma with alpha yields beta\n\nBridging two shards of the same kind is never performed. Each bridge reduces the total number of shards by exactly 1.\n\nFor safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:\n- at most $L_{ab}$ bridges between alpha and beta\n- at most $L_{bc}$ bridges between beta and gamma\n- at most $L_{ca}$ bridges between gamma and alpha\n\nYou are given the starting numbers $A$, $B$, $C$ of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output $-1$.\n\n**Input Format:-**\n- First line: three integers $A$ $B$ $C$\n- Second line: three integers $L_{ab}$ $L_{bc}$ $L_{ca}$\n\n**Output Format:-**\n- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or $-1$ if it cannot be done.\n\n**Constraints:-**\n- $0 \\le A, B, C \\le 2^{31}$\n- $A + B + C > 0$\n- $0 \\le L_{ab}, L_{bc}, L_{ca} \\le 2^{31}$\n**Examples:-**\n - **Input:**\n```\n1 2 0\n1 1 0\n```\n\n - **Output:**\n```\n2\n```\n\n**Explanation:**\nIn the first example, starting from $(A,B,C) = (1,2,0)$ with budgets $L_{ab}=1$, $L_{bc}=1$, $L_{ca}=0$, perform:\n- Bridge alpha–beta once → $(0,1,1)$.\n- Bridge beta–gamma once → $(1,0,0)$, uniform in alpha.\nThis uses exactly the available AB and BC budgets. One bridge cannot suffice (the only possible first move AB leaves two different types), so 2 is minimal.\n\n - **Input:**\n```\n1 2 1\n0 2 0\n```\n\n - **Output:**\n```\n-1\n```\n\n**Explanation:**\nIn the second example, only beta–gamma bridges are allowed $(L_{ab}=0, L_{ca}=0)$. Check each possible final type:\n- All alpha would require exactly $(B+C)/2 = 1.5$ beta–gamma bridges (not an integer) → impossible by parity.\n- All beta would require $(A+C)/2 = 1$ gamma–alpha bridge, but $L_{ca}=0$ → impossible.\n- All gamma would require $(A+B)/2 = 1.5$ alpha–beta bridges (non-integer and $L_{ab}=0$) → impossible.\nHence no sequence can reach a uniform rack, so the answer is −1.\n\nFirst analyze the problem, then provide your solution in C++. Consider edge cases, time complexity, and space complexity. Make sure your solution handles all constraints mentioned in the problem. Your final solution should be a complete, compilable C++ program.'}], 'model': 'hunyuan-t1-dev-20250822', 'max_tokens': 64000, 'stream': True, 'temperature': 0.7, 'top_p': 0.8}, 'extra_json': {'top_k': 20, 'beam_size': 1, 'repetition_penalty': 1.05, 'repetition_ngram': 16, 'repetition_patiences': 16}}
+2025-10-16 00:09:54 - openai._base_client - DEBUG - Sending HTTP Request: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions
+2025-10-16 00:09:54 - httpcore.connection - DEBUG - connect_tcp.started host='api.hunyuan.cloud.tencent.com' port=443 local_address=None timeout=600.0 socket_options=None
+2025-10-16 00:09:57 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000288B3DDA3C0>
+2025-10-16 00:09:57 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000288B3D9BCF0> server_hostname='api.hunyuan.cloud.tencent.com' timeout=600.0
+2025-10-16 00:09:57 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000288B3DF8050>
+2025-10-16 00:09:57 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-16 00:09:57 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-10-16 00:09:57 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-16 00:09:57 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-10-16 00:09:57 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-16 00:09:58 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 15 Oct 2025 18:39:59 GMT'), (b'Content-Type', b'text/event-stream'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Cache-Control', b'no-cache'), (b'X-Request-Id', b'166a5804-39b4-4dc2-b4ef-d73e6376bf7a'), (b'X-Trace-Id', b'86c2a65b7f7db5585a9a2c5533cc3142')])
+2025-10-16 00:09:58 - httpx - INFO - HTTP Request: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-16 00:09:58 - openai._base_client - DEBUG - HTTP Response: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions "200 OK" Headers({'date': 'Wed, 15 Oct 2025 18:39:59 GMT', 'content-type': 'text/event-stream', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'cache-control': 'no-cache', 'x-request-id': '166a5804-39b4-4dc2-b4ef-d73e6376bf7a', 'x-trace-id': '86c2a65b7f7db5585a9a2c5533cc3142'})
+2025-10-16 00:09:58 - openai._base_client - DEBUG - request_id: 166a5804-39b4-4dc2-b4ef-d73e6376bf7a
+2025-10-16 00:09:58 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-16 00:15:53 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-10-16 00:15:53 - httpcore.http11 - DEBUG - response_closed.started
+2025-10-16 00:15:53 - httpcore.http11 - DEBUG - response_closed.complete
+2025-10-16 00:15:53 - __main__ - INFO - ✅ Saved code to: J:\LLM\projects\transmuters_ledger-main\runs\hunyuan-t1-dev-20250822\run_03.cpp
+2025-10-16 00:15:53 - __main__ - INFO - ✅ Saved reasoning to: J:\LLM\projects\transmuters_ledger-main\automation\runs\hunyuan-t1-dev-20250822\run_03.reasoning.md
+2025-10-16 00:15:53 - __main__ - INFO - ✅ Streamed response to: J:\LLM\projects\transmuters_ledger-main\automation\runs\hunyuan-t1-dev-20250822\run_03.md
+2025-10-16 00:15:53 - __main__ - INFO - ✅ All model generations completed successfully!
+2025-10-16 00:15:53 - __main__ - INFO - ============================================================
+2025-10-16 00:34:20 - __main__ - INFO - ============================================================
+2025-10-16 00:34:20 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-16 00:34:20 - __main__ - INFO - ============================================================
+2025-10-16 00:34:20 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822
+2025-10-16 00:34:20 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger\automation\logs\07_model_sol.log
+2025-10-16 00:34:20 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-16 00:34:20 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-16 00:34:21 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-16 00:34:21 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-16 00:34:21 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-16 00:34:21 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 4
+2025-10-16 00:34:21 - pg_agent.utils.models - DEBUG - 🤖 Invoking hunyuan-t1-dev-20250822 with params: {'model': 'hunyuan-t1-dev-20250822', 'stream': True, 'messages': [{'role': 'user', 'content': 'You are an expert competitive programmer. Please solve the following problem:\n\n# Transmuter’s Ledger\n\nTime Limit: **1 seconds**\n\nMemory Limit: **32 MB**\n\nIn the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:\n- alpha with beta yields gamma\n- beta with gamma yields alpha\n- gamma with alpha yields beta\n\nBridging two shards of the same kind is never performed. Each bridge reduces the total number of shards by exactly 1.\n\nFor safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:\n- at most $L_{ab}$ bridges between alpha and beta\n- at most $L_{bc}$ bridges between beta and gamma\n- at most $L_{ca}$ bridges between gamma and alpha\n\nYou are given the starting numbers $A$, $B$, $C$ of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output $-1$.\n\n**Input Format:-**\n- First line: three integers $A$ $B$ $C$\n- Second line: three integers $L_{ab}$ $L_{bc}$ $L_{ca}$\n\n**Output Format:-**\n- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or $-1$ if it cannot be done.\n\n**Constraints:-**\n- $0 \\le A, B, C \\le 2^{31}$\n- $A + B + C > 0$\n- $0 \\le L_{ab}, L_{bc}, L_{ca} \\le 2^{31}$\n**Examples:-**\n - **Input:**\n```\n1 2 0\n1 1 0\n```\n\n - **Output:**\n```\n2\n```\n\n**Explanation:**\nIn the first example, starting from $(A,B,C) = (1,2,0)$ with budgets $L_{ab}=1$, $L_{bc}=1$, $L_{ca}=0$, perform:\n- Bridge alpha–beta once → $(0,1,1)$.\n- Bridge beta–gamma once → $(1,0,0)$, uniform in alpha.\nThis uses exactly the available AB and BC budgets. One bridge cannot suffice (the only possible first move AB leaves two different types), so 2 is minimal.\n\n - **Input:**\n```\n1 2 1\n0 2 0\n```\n\n - **Output:**\n```\n-1\n```\n\n**Explanation:**\nIn the second example, only beta–gamma bridges are allowed $(L_{ab}=0, L_{ca}=0)$. Check each possible final type:\n- All alpha would require exactly $(B+C)/2 = 1.5$ beta–gamma bridges (not an integer) → impossible by parity.\n- All beta would require $(A+C)/2 = 1$ gamma–alpha bridge, but $L_{ca}=0$ → impossible.\n- All gamma would require $(A+B)/2 = 1.5$ alpha–beta bridges (non-integer and $L_{ab}=0$) → impossible.\nHence no sequence can reach a uniform rack, so the answer is −1.\n\nFirst analyze the problem, then provide your solution in C++. Consider edge cases, time complexity, and space complexity. Make sure your solution handles all constraints mentioned in the problem. Your final solution should be a complete, compilable C++ program.'}], 'max_tokens': 64000, 'temperature': 0.7, 'top_p': 0.8, 'extra_body': {'top_k': 20, 'beam_size': 1, 'repetition_penalty': 1.05, 'repetition_ngram': 16, 'repetition_patiences': 16}}
+2025-10-16 00:34:21 - openai._base_client - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-786dcb5c-aeca-4a84-98ca-eeb5fb0113f7', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert competitive programmer. Please solve the following problem:\n\n# Transmuter’s Ledger\n\nTime Limit: **1 seconds**\n\nMemory Limit: **32 MB**\n\nIn the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:\n- alpha with beta yields gamma\n- beta with gamma yields alpha\n- gamma with alpha yields beta\n\nBridging two shards of the same kind is never performed. Each bridge reduces the total number of shards by exactly 1.\n\nFor safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:\n- at most $L_{ab}$ bridges between alpha and beta\n- at most $L_{bc}$ bridges between beta and gamma\n- at most $L_{ca}$ bridges between gamma and alpha\n\nYou are given the starting numbers $A$, $B$, $C$ of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output $-1$.\n\n**Input Format:-**\n- First line: three integers $A$ $B$ $C$\n- Second line: three integers $L_{ab}$ $L_{bc}$ $L_{ca}$\n\n**Output Format:-**\n- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or $-1$ if it cannot be done.\n\n**Constraints:-**\n- $0 \\le A, B, C \\le 2^{31}$\n- $A + B + C > 0$\n- $0 \\le L_{ab}, L_{bc}, L_{ca} \\le 2^{31}$\n**Examples:-**\n - **Input:**\n```\n1 2 0\n1 1 0\n```\n\n - **Output:**\n```\n2\n```\n\n**Explanation:**\nIn the first example, starting from $(A,B,C) = (1,2,0)$ with budgets $L_{ab}=1$, $L_{bc}=1$, $L_{ca}=0$, perform:\n- Bridge alpha–beta once → $(0,1,1)$.\n- Bridge beta–gamma once → $(1,0,0)$, uniform in alpha.\nThis uses exactly the available AB and BC budgets. One bridge cannot suffice (the only possible first move AB leaves two different types), so 2 is minimal.\n\n - **Input:**\n```\n1 2 1\n0 2 0\n```\n\n - **Output:**\n```\n-1\n```\n\n**Explanation:**\nIn the second example, only beta–gamma bridges are allowed $(L_{ab}=0, L_{ca}=0)$. Check each possible final type:\n- All alpha would require exactly $(B+C)/2 = 1.5$ beta–gamma bridges (not an integer) → impossible by parity.\n- All beta would require $(A+C)/2 = 1$ gamma–alpha bridge, but $L_{ca}=0$ → impossible.\n- All gamma would require $(A+B)/2 = 1.5$ alpha–beta bridges (non-integer and $L_{ab}=0$) → impossible.\nHence no sequence can reach a uniform rack, so the answer is −1.\n\nFirst analyze the problem, then provide your solution in C++. Consider edge cases, time complexity, and space complexity. Make sure your solution handles all constraints mentioned in the problem. Your final solution should be a complete, compilable C++ program.'}], 'model': 'hunyuan-t1-dev-20250822', 'max_tokens': 64000, 'stream': True, 'temperature': 0.7, 'top_p': 0.8}, 'extra_json': {'top_k': 20, 'beam_size': 1, 'repetition_penalty': 1.05, 'repetition_ngram': 16, 'repetition_patiences': 16}}
+2025-10-16 00:34:21 - openai._base_client - DEBUG - Sending HTTP Request: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions
+2025-10-16 00:34:21 - httpcore.connection - DEBUG - connect_tcp.started host='api.hunyuan.cloud.tencent.com' port=443 local_address=None timeout=600.0 socket_options=None
+2025-10-16 00:34:25 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000001FBECA2A3C0>
+2025-10-16 00:34:25 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x000001FBEC9EBCF0> server_hostname='api.hunyuan.cloud.tencent.com' timeout=600.0
+2025-10-16 00:34:25 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000001FBECA48050>
+2025-10-16 00:34:25 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-16 00:34:25 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-10-16 00:34:25 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-16 00:34:25 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-10-16 00:34:25 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-16 00:34:26 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 15 Oct 2025 19:04:26 GMT'), (b'Content-Type', b'text/event-stream'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Cache-Control', b'no-cache'), (b'X-Request-Id', b'1835fd7a-7cbc-4b4e-ab16-5a73e9b05c97'), (b'X-Trace-Id', b'4fc943ddb75f988077de048e538337b1')])
+2025-10-16 00:34:26 - httpx - INFO - HTTP Request: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-16 00:34:26 - openai._base_client - DEBUG - HTTP Response: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions "200 OK" Headers({'date': 'Wed, 15 Oct 2025 19:04:26 GMT', 'content-type': 'text/event-stream', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'cache-control': 'no-cache', 'x-request-id': '1835fd7a-7cbc-4b4e-ab16-5a73e9b05c97', 'x-trace-id': '4fc943ddb75f988077de048e538337b1'})
+2025-10-16 00:34:26 - openai._base_client - DEBUG - request_id: 1835fd7a-7cbc-4b4e-ab16-5a73e9b05c97
+2025-10-16 00:34:26 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-16 00:37:59 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-10-16 00:37:59 - httpcore.http11 - DEBUG - response_closed.started
+2025-10-16 00:37:59 - httpcore.http11 - DEBUG - response_closed.complete
+2025-10-16 00:37:59 - __main__ - INFO - ✅ Saved code to: J:\LLM\projects\transmuters_ledger\runs\hunyuan-t1-dev-20250822\run_04.cpp
+2025-10-16 00:37:59 - __main__ - INFO - ✅ Saved reasoning to: J:\LLM\projects\transmuters_ledger\automation\runs\hunyuan-t1-dev-20250822\run_04.reasoning.md
+2025-10-16 00:37:59 - __main__ - INFO - ✅ Streamed response to: J:\LLM\projects\transmuters_ledger\automation\runs\hunyuan-t1-dev-20250822\run_04.md
+2025-10-16 00:37:59 - __main__ - INFO - ✅ All model generations completed successfully!
+2025-10-16 00:37:59 - __main__ - INFO - ============================================================
+2025-10-16 01:25:46 - __main__ - INFO - ============================================================
+2025-10-16 01:25:46 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-16 01:25:46 - __main__ - INFO - ============================================================
+2025-10-16 01:25:46 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822
+2025-10-16 01:25:46 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger\automation\logs\07_model_sol.log
+2025-10-16 01:25:46 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-16 01:25:46 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-16 01:25:46 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-16 01:25:46 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-16 01:25:46 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-16 01:25:46 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 5
+2025-10-16 01:25:46 - pg_agent.utils.models - DEBUG - 🤖 Invoking hunyuan-t1-dev-20250822 with params: {'model': 'hunyuan-t1-dev-20250822', 'stream': True, 'messages': [{'role': 'user', 'content': 'You are an expert competitive programmer. Please solve the following problem:\n\n# Transmuter’s Ledger\n\nTime Limit: **2 seconds**\n\nMemory Limit: **32 MB**\n\nIn the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:\n- alpha with beta yields gamma\n- beta with gamma yields alpha\n- gamma with alpha yields beta\n\nBridging two shards of the same kind is never performed. Each bridge reduces the total number of shards by exactly 1.\n\nFor safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:\n- at most $L_{ab}$ bridges between alpha and beta\n- at most $L_{bc}$ bridges between beta and gamma\n- at most $L_{ca}$ bridges between gamma and alpha\n\nYou are given the starting numbers $A$, $B$, $C$ of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output $-1$.\n\n**Input Format:-**\n- First line: three integers $A$ $B$ $C$\n- Second line: three integers $L_{ab}$ $L_{bc}$ $L_{ca}$\n\n**Output Format:-**\n- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or $-1$ if it cannot be done.\n\n**Constraints:-**\n- $0 \\le A, B, C \\le 2^{31}$\n- $A + B + C > 0$\n- $0 \\le L_{ab}, L_{bc}, L_{ca} \\le 2^{31}$\n**Examples:-**\n - **Input:**\n```\n1 2 0\n1 1 0\n```\n\n - **Output:**\n```\n2\n```\n\n**Explanation:**\nIn the first example, starting from $(A,B,C) = (1,2,0)$ with budgets $L_{ab}=1$, $L_{bc}=1$, $L_{ca}=0$, perform:\n- Bridge alpha–beta once → $(0,1,1)$.\n- Bridge beta–gamma once → $(1,0,0)$, uniform in alpha.\nThis uses exactly the available AB and BC budgets. One bridge cannot suffice (the only possible first move AB leaves two different types), so 2 is minimal.\n\n - **Input:**\n```\n1 2 1\n0 2 0\n```\n\n - **Output:**\n```\n-1\n```\n\n**Explanation:**\nIn the second example, only beta–gamma bridges are allowed $(L_{ab}=0, L_{ca}=0)$. Check each possible final type:\n- All alpha would require exactly $(B+C)/2 = 1.5$ beta–gamma bridges (not an integer) → impossible by parity.\n- All beta would require $(A+C)/2 = 1$ gamma–alpha bridge, but $L_{ca}=0$ → impossible.\n- All gamma would require $(A+B)/2 = 1.5$ alpha–beta bridges (non-integer and $L_{ab}=0$) → impossible.\nHence no sequence can reach a uniform rack, so the answer is −1.\n\nFirst analyze the problem, then provide your solution in C++. Consider edge cases, time complexity, and space complexity. Make sure your solution handles all constraints mentioned in the problem. Your final solution should be a complete, compilable C++ program.'}], 'max_tokens': 64000, 'temperature': 0.7, 'top_p': 0.8, 'extra_body': {'top_k': 20, 'beam_size': 1, 'repetition_penalty': 1.05, 'repetition_ngram': 16, 'repetition_patiences': 16}}
+2025-10-16 01:25:46 - openai._base_client - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-bd8666bc-2434-47fb-8e09-3b4e740353bf', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert competitive programmer. Please solve the following problem:\n\n# Transmuter’s Ledger\n\nTime Limit: **2 seconds**\n\nMemory Limit: **32 MB**\n\nIn the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:\n- alpha with beta yields gamma\n- beta with gamma yields alpha\n- gamma with alpha yields beta\n\nBridging two shards of the same kind is never performed. Each bridge reduces the total number of shards by exactly 1.\n\nFor safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:\n- at most $L_{ab}$ bridges between alpha and beta\n- at most $L_{bc}$ bridges between beta and gamma\n- at most $L_{ca}$ bridges between gamma and alpha\n\nYou are given the starting numbers $A$, $B$, $C$ of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output $-1$.\n\n**Input Format:-**\n- First line: three integers $A$ $B$ $C$\n- Second line: three integers $L_{ab}$ $L_{bc}$ $L_{ca}$\n\n**Output Format:-**\n- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or $-1$ if it cannot be done.\n\n**Constraints:-**\n- $0 \\le A, B, C \\le 2^{31}$\n- $A + B + C > 0$\n- $0 \\le L_{ab}, L_{bc}, L_{ca} \\le 2^{31}$\n**Examples:-**\n - **Input:**\n```\n1 2 0\n1 1 0\n```\n\n - **Output:**\n```\n2\n```\n\n**Explanation:**\nIn the first example, starting from $(A,B,C) = (1,2,0)$ with budgets $L_{ab}=1$, $L_{bc}=1$, $L_{ca}=0$, perform:\n- Bridge alpha–beta once → $(0,1,1)$.\n- Bridge beta–gamma once → $(1,0,0)$, uniform in alpha.\nThis uses exactly the available AB and BC budgets. One bridge cannot suffice (the only possible first move AB leaves two different types), so 2 is minimal.\n\n - **Input:**\n```\n1 2 1\n0 2 0\n```\n\n - **Output:**\n```\n-1\n```\n\n**Explanation:**\nIn the second example, only beta–gamma bridges are allowed $(L_{ab}=0, L_{ca}=0)$. Check each possible final type:\n- All alpha would require exactly $(B+C)/2 = 1.5$ beta–gamma bridges (not an integer) → impossible by parity.\n- All beta would require $(A+C)/2 = 1$ gamma–alpha bridge, but $L_{ca}=0$ → impossible.\n- All gamma would require $(A+B)/2 = 1.5$ alpha–beta bridges (non-integer and $L_{ab}=0$) → impossible.\nHence no sequence can reach a uniform rack, so the answer is −1.\n\nFirst analyze the problem, then provide your solution in C++. Consider edge cases, time complexity, and space complexity. Make sure your solution handles all constraints mentioned in the problem. Your final solution should be a complete, compilable C++ program.'}], 'model': 'hunyuan-t1-dev-20250822', 'max_tokens': 64000, 'stream': True, 'temperature': 0.7, 'top_p': 0.8}, 'extra_json': {'top_k': 20, 'beam_size': 1, 'repetition_penalty': 1.05, 'repetition_ngram': 16, 'repetition_patiences': 16}}
+2025-10-16 01:25:46 - openai._base_client - DEBUG - Sending HTTP Request: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions
+2025-10-16 01:25:46 - httpcore.connection - DEBUG - connect_tcp.started host='api.hunyuan.cloud.tencent.com' port=443 local_address=None timeout=600.0 socket_options=None
+2025-10-16 01:25:51 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000160D11EA3C0>
+2025-10-16 01:25:51 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000160D11ABCF0> server_hostname='api.hunyuan.cloud.tencent.com' timeout=600.0
+2025-10-16 01:25:52 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000160D1208050>
+2025-10-16 01:25:52 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-16 01:25:52 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-10-16 01:25:52 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-16 01:25:52 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-10-16 01:25:52 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-16 01:25:53 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 15 Oct 2025 19:55:53 GMT'), (b'Content-Type', b'text/event-stream'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Cache-Control', b'no-cache'), (b'X-Request-Id', b'faee54f7-b912-4492-9eb2-597a8bd908e9'), (b'X-Trace-Id', b'62cabf6485f68efa0682b1942f8c8560')])
+2025-10-16 01:25:53 - httpx - INFO - HTTP Request: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-16 01:25:53 - openai._base_client - DEBUG - HTTP Response: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions "200 OK" Headers({'date': 'Wed, 15 Oct 2025 19:55:53 GMT', 'content-type': 'text/event-stream', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'cache-control': 'no-cache', 'x-request-id': 'faee54f7-b912-4492-9eb2-597a8bd908e9', 'x-trace-id': '62cabf6485f68efa0682b1942f8c8560'})
+2025-10-16 01:25:53 - openai._base_client - DEBUG - request_id: faee54f7-b912-4492-9eb2-597a8bd908e9
+2025-10-16 01:25:53 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-16 01:31:08 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-10-16 01:31:08 - httpcore.http11 - DEBUG - response_closed.started
+2025-10-16 01:31:08 - httpcore.http11 - DEBUG - response_closed.complete
+2025-10-16 01:31:08 - __main__ - INFO - ✅ Saved code to: J:\LLM\projects\transmuters_ledger\runs\hunyuan-t1-dev-20250822\run_05.cpp
+2025-10-16 01:31:08 - __main__ - INFO - ✅ Saved reasoning to: J:\LLM\projects\transmuters_ledger\automation\runs\hunyuan-t1-dev-20250822\run_05.reasoning.md
+2025-10-16 01:31:08 - __main__ - INFO - ✅ Streamed response to: J:\LLM\projects\transmuters_ledger\automation\runs\hunyuan-t1-dev-20250822\run_05.md
+2025-10-16 01:31:08 - __main__ - INFO - ✅ All model generations completed successfully!
+2025-10-16 01:31:08 - __main__ - INFO - ============================================================
+2025-10-16 01:41:15 - __main__ - INFO - ============================================================
+2025-10-16 01:41:15 - __main__ - INFO - 🚀 Model Solution Generation Session Started
+2025-10-16 01:41:15 - __main__ - INFO - ============================================================
+2025-10-16 01:41:15 - __main__ - INFO - Command line arguments: --model hunyuan-t1-dev-20250822
+2025-10-16 01:41:15 - __main__ - INFO - Log file: J:\LLM\projects\transmuters_ledger\automation\logs\07_model_sol.log
+2025-10-16 01:41:15 - __main__ - INFO - 🚀 Using language from settings: C++
+2025-10-16 01:41:15 - __main__ - INFO - 🚀 Generating 1 C++ solution(s) per model for: hunyuan-t1-dev-20250822
+2025-10-16 01:41:15 - __main__ - INFO - ✅ Configured model: hunyuan-t1-dev-20250822
+2025-10-16 01:41:15 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-10-16 01:41:15 - __main__ - INFO - ✅ Saved prompt to: J:\LLM\projects\transmuters_ledger\runs\hunyuan-t1-dev-20250822\prompt.txt
+2025-10-16 01:41:15 - __main__ - INFO - 📋 Model hunyuan-t1-dev-20250822 will generate 1 solutions: run numbers 6
+2025-10-16 01:41:15 - pg_agent.utils.models - DEBUG - 🤖 Invoking hunyuan-t1-dev-20250822 with params: {'model': 'hunyuan-t1-dev-20250822', 'stream': True, 'messages': [{'role': 'user', 'content': 'You are an expert competitive programmer. Please solve the following problem:\n\n# Transmuter’s Ledger\n\nTime Limit: **2 seconds**\n\nMemory Limit: **32 MB**\n\nIn the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:\n- alpha with beta yields gamma\n- beta with gamma yields alpha\n- gamma with alpha yields beta\n\nBridging two shards of the same kind is never performed. Each bridge reduces the total number of shards by exactly 1.\n\nFor safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:\n- at most $L_{ab}$ bridges between alpha and beta\n- at most $L_{bc}$ bridges between beta and gamma\n- at most $L_{ca}$ bridges between gamma and alpha\n\nYou are given the starting numbers $A$, $B$, $C$ of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output $-1$.\n\n**Input Format:-**\n- First line: three integers $A$ $B$ $C$\n- Second line: three integers $L_{ab}$ $L_{bc}$ $L_{ca}$\n\n**Output Format:-**\n- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or $-1$ if it cannot be done.\n\n**Constraints:-**\n- $0 \\le A, B, C \\le 2^{31}$\n- $A + B + C > 0$\n- $0 \\le L_{ab}, L_{bc}, L_{ca} \\le 2^{31}$\n**Examples:-**\n - **Input:**\n```\n1 2 0\n1 1 0\n```\n\n - **Output:**\n```\n2\n```\n\n**Explanation:**\nIn the first example, starting from $(A,B,C) = (1,2,0)$ with budgets $L_{ab}=1$, $L_{bc}=1$, $L_{ca}=0$, perform:\n- Bridge alpha–beta once → $(0,1,1)$.\n- Bridge beta–gamma once → $(1,0,0)$, uniform in alpha.\nThis uses exactly the available AB and BC budgets. One bridge cannot suffice (the only possible first move AB leaves two different types), so 2 is minimal.\n\n - **Input:**\n```\n1 2 1\n0 2 0\n```\n\n - **Output:**\n```\n-1\n```\n\n**Explanation:**\nIn the second example, only beta–gamma bridges are allowed $(L_{ab}=0, L_{ca}=0)$. Check each possible final type:\n- All alpha would require exactly $(B+C)/2 = 1.5$ beta–gamma bridges (not an integer) → impossible by parity.\n- All beta would require $(A+C)/2 = 1$ gamma–alpha bridge, but $L_{ca}=0$ → impossible.\n- All gamma would require $(A+B)/2 = 1.5$ alpha–beta bridges (non-integer and $L_{ab}=0$) → impossible.\nHence no sequence can reach a uniform rack, so the answer is −1.\n\nFirst analyze the problem, then provide your solution in C++. Consider edge cases, time complexity, and space complexity. Make sure your solution handles all constraints mentioned in the problem. Your final solution should be a complete, compilable C++ program.'}], 'max_tokens': 64000, 'temperature': 0.7, 'top_p': 0.8, 'extra_body': {'top_k': 20, 'beam_size': 1, 'repetition_penalty': 1.05, 'repetition_ngram': 16, 'repetition_patiences': 16}}
+2025-10-16 01:41:15 - openai._base_client - DEBUG - Request options: {'method': 'post', 'url': '/chat/completions', 'files': None, 'idempotency_key': 'stainless-python-retry-183b0e20-50cc-4303-903f-10a364098fbc', 'json_data': {'messages': [{'role': 'user', 'content': 'You are an expert competitive programmer. Please solve the following problem:\n\n# Transmuter’s Ledger\n\nTime Limit: **2 seconds**\n\nMemory Limit: **32 MB**\n\nIn the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:\n- alpha with beta yields gamma\n- beta with gamma yields alpha\n- gamma with alpha yields beta\n\nBridging two shards of the same kind is never performed. Each bridge reduces the total number of shards by exactly 1.\n\nFor safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:\n- at most $L_{ab}$ bridges between alpha and beta\n- at most $L_{bc}$ bridges between beta and gamma\n- at most $L_{ca}$ bridges between gamma and alpha\n\nYou are given the starting numbers $A$, $B$, $C$ of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output $-1$.\n\n**Input Format:-**\n- First line: three integers $A$ $B$ $C$\n- Second line: three integers $L_{ab}$ $L_{bc}$ $L_{ca}$\n\n**Output Format:-**\n- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or $-1$ if it cannot be done.\n\n**Constraints:-**\n- $0 \\le A, B, C \\le 2^{31}$\n- $A + B + C > 0$\n- $0 \\le L_{ab}, L_{bc}, L_{ca} \\le 2^{31}$\n**Examples:-**\n - **Input:**\n```\n1 2 0\n1 1 0\n```\n\n - **Output:**\n```\n2\n```\n\n**Explanation:**\nIn the first example, starting from $(A,B,C) = (1,2,0)$ with budgets $L_{ab}=1$, $L_{bc}=1$, $L_{ca}=0$, perform:\n- Bridge alpha–beta once → $(0,1,1)$.\n- Bridge beta–gamma once → $(1,0,0)$, uniform in alpha.\nThis uses exactly the available AB and BC budgets. One bridge cannot suffice (the only possible first move AB leaves two different types), so 2 is minimal.\n\n - **Input:**\n```\n1 2 1\n0 2 0\n```\n\n - **Output:**\n```\n-1\n```\n\n**Explanation:**\nIn the second example, only beta–gamma bridges are allowed $(L_{ab}=0, L_{ca}=0)$. Check each possible final type:\n- All alpha would require exactly $(B+C)/2 = 1.5$ beta–gamma bridges (not an integer) → impossible by parity.\n- All beta would require $(A+C)/2 = 1$ gamma–alpha bridge, but $L_{ca}=0$ → impossible.\n- All gamma would require $(A+B)/2 = 1.5$ alpha–beta bridges (non-integer and $L_{ab}=0$) → impossible.\nHence no sequence can reach a uniform rack, so the answer is −1.\n\nFirst analyze the problem, then provide your solution in C++. Consider edge cases, time complexity, and space complexity. Make sure your solution handles all constraints mentioned in the problem. Your final solution should be a complete, compilable C++ program.'}], 'model': 'hunyuan-t1-dev-20250822', 'max_tokens': 64000, 'stream': True, 'temperature': 0.7, 'top_p': 0.8}, 'extra_json': {'top_k': 20, 'beam_size': 1, 'repetition_penalty': 1.05, 'repetition_ngram': 16, 'repetition_patiences': 16}}
+2025-10-16 01:41:15 - openai._base_client - DEBUG - Sending HTTP Request: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions
+2025-10-16 01:41:15 - httpcore.connection - DEBUG - connect_tcp.started host='api.hunyuan.cloud.tencent.com' port=443 local_address=None timeout=600.0 socket_options=None
+2025-10-16 01:41:16 - httpcore.connection - DEBUG - connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000269F49523C0>
+2025-10-16 01:41:16 - httpcore.connection - DEBUG - start_tls.started ssl_context=<ssl.SSLContext object at 0x00000269F491BCF0> server_hostname='api.hunyuan.cloud.tencent.com' timeout=600.0
+2025-10-16 01:41:16 - httpcore.connection - DEBUG - start_tls.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000269F4978050>
+2025-10-16 01:41:16 - httpcore.http11 - DEBUG - send_request_headers.started request=<Request [b'POST']>
+2025-10-16 01:41:16 - httpcore.http11 - DEBUG - send_request_headers.complete
+2025-10-16 01:41:16 - httpcore.http11 - DEBUG - send_request_body.started request=<Request [b'POST']>
+2025-10-16 01:41:16 - httpcore.http11 - DEBUG - send_request_body.complete
+2025-10-16 01:41:16 - httpcore.http11 - DEBUG - receive_response_headers.started request=<Request [b'POST']>
+2025-10-16 01:41:17 - httpcore.http11 - DEBUG - receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'Date', b'Wed, 15 Oct 2025 20:11:18 GMT'), (b'Content-Type', b'text/event-stream'), (b'Transfer-Encoding', b'chunked'), (b'Connection', b'keep-alive'), (b'Cache-Control', b'no-cache'), (b'X-Request-Id', b'fa925d91-7949-4fa4-93b5-84bec9233f0b'), (b'X-Trace-Id', b'1c92d4e25d3ef503e03cf8b930670855')])
+2025-10-16 01:41:17 - httpx - INFO - HTTP Request: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-16 01:41:17 - openai._base_client - DEBUG - HTTP Response: POST https://api.hunyuan.cloud.tencent.com/v1/chat/completions "200 OK" Headers({'date': 'Wed, 15 Oct 2025 20:11:18 GMT', 'content-type': 'text/event-stream', 'transfer-encoding': 'chunked', 'connection': 'keep-alive', 'cache-control': 'no-cache', 'x-request-id': 'fa925d91-7949-4fa4-93b5-84bec9233f0b', 'x-trace-id': '1c92d4e25d3ef503e03cf8b930670855'})
+2025-10-16 01:41:17 - openai._base_client - DEBUG - request_id: fa925d91-7949-4fa4-93b5-84bec9233f0b
+2025-10-16 01:41:17 - httpcore.http11 - DEBUG - receive_response_body.started request=<Request [b'POST']>
+2025-10-16 01:46:18 - httpcore.http11 - DEBUG - receive_response_body.complete
+2025-10-16 01:46:18 - httpcore.http11 - DEBUG - response_closed.started
+2025-10-16 01:46:18 - httpcore.http11 - DEBUG - response_closed.complete
+2025-10-16 01:46:18 - __main__ - INFO - ✅ Saved code to: J:\LLM\projects\transmuters_ledger\runs\hunyuan-t1-dev-20250822\run_06.cpp
+2025-10-16 01:46:18 - __main__ - INFO - ✅ Saved reasoning to: J:\LLM\projects\transmuters_ledger\automation\runs\hunyuan-t1-dev-20250822\run_06.reasoning.md
+2025-10-16 01:46:18 - __main__ - INFO - ✅ Streamed response to: J:\LLM\projects\transmuters_ledger\automation\runs\hunyuan-t1-dev-20250822\run_06.md
+2025-10-16 01:46:19 - __main__ - INFO - ✅ All model generations completed successfully!
+2025-10-16 01:46:19 - __main__ - INFO - ============================================================

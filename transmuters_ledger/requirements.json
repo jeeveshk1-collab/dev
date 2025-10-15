@@ -1,0 +1,13 @@
+{
+    "original": "https://codeforces.com/problemset/problem/209/B",
+    "title": "Transmuter’s Ledger",
+    "tags": [
+        "Graph Algorithms",
+        "Searching Algorithms",
+        "Greedy Algorithms",
+        "Algorithm Complexity and Big O Notation"
+    ],
+    "time": 2,
+    "space": 32,
+    "new_colab_link": "https://colab.research.google.com/drive/1GM6a3UR-_Ha3i8wATlv6H9nJDjIh0kQP"
+}

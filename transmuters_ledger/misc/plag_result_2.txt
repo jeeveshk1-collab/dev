@@ -1,0 +1,4 @@
+- AtCoder ARC128 B — Balls of Three Colors. ([atcoder.jp](https://atcoder.jp/contests/arc128/tasks/arc128_b))
+- HackerRank — String Reduction. ([hackerrank.com](https://www.hackerrank.com/challenges/string-reduction/problem?utm_source=openai))
+- GeeksforGeeks — Smallest length string with repeated replacement of two distinct adjacent characters. ([geeksforgeeks.org](https://www.geeksforgeeks.org/smallest-length-string-with-repeated-replacement-of-two-distinct-adjacent/?utm_source=openai))
+- GeeksforGeeks — Find minimum elements after considering all possible transformations. ([geeksforgeeks.org](https://www.geeksforgeeks.org/find-minimum-elements-considering-possible-transformations/?utm_source=openai))

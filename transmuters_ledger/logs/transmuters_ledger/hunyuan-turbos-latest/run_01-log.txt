@@ -1,0 +1,2 @@
+Test Summary (run_01.cpp): Compilation failed
+Performance log was not created

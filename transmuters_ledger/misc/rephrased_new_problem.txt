@@ -1,0 +1,220 @@
+Title: Transmuter’s Ledger
+
+Story:
+In the vaults of the Guild of Transmuters lie three kinds of reactive shards: alpha, beta, and gamma. When a technician bridges two unlike shards, energy flashes, one shard is consumed, and the other mutates into the third kind not involved in the bridge:
+- alpha with beta yields gamma (one remains as gamma)
+- beta with gamma yields alpha
+- gamma with alpha yields beta
+
+Bridging two shards of the same kind does nothing and is not performed.
+
+For safety, the Guild imposes budgets on how many bridges of each unlike pair may be made:
+- at most L_ab bridges between alpha and beta
+- at most L_bc bridges between beta and gamma
+- at most L_ca bridges between gamma and alpha
+
+You are given the starting numbers A, B, C of alpha, beta, and gamma shards. Determine whether it is possible to end with a uniform rack (all remaining shards of a single kind) without exceeding any budget, and if so, compute the minimum number of bridges needed. If it is impossible, output -1.
+
+Input format:
+- First line: three integers A B C (0 ≤ A, B, C ≤ 2^31; A + B + C > 0)
+- Second line: three integers L_ab L_bc L_ca (0 ≤ L_ab, L_bc, L_ca ≤ 2^31)
+
+Output format:
+- One integer: the minimum number of bridges to reach a uniform rack without exceeding any budget, or -1 if it cannot be done.
+
+Examples:
+1)
+Input:
+1 1 1
+100 100 100
+Output:
+1
+
+2)
+Input:
+0 1 1
+0 0 0
+Output:
+-1
+
+3)
+Input:
+0 2 2
+1 2 1
+Output:
+2
+
+Additional examples:
+4)
+Input:
+10 0 0
+0 0 0
+Output:
+0
+
+5)
+Input:
+1 2 3
+10 0 10
+Output:
+-1
+
+
+Editorial:
+
+Key idea:
+Each bridge reduces the total number of shards by exactly 1 and transforms one shard into the third kind. Let:
+- p = total number of alpha–beta bridges (creates gamma)
+- q = total number of beta–gamma bridges (creates alpha)
+- r = total number of gamma–alpha bridges (creates beta)
+
+Budgets impose upper bounds: p ≤ L_ab, q ≤ L_bc, r ≤ L_ca.
+
+Effect of bridges on counts:
+- Final alpha count A' = A + q - p - r
+- Final beta count  B' = B - p - q + r
+- Final gamma count C' = C + p - q - r
+Total bridges used is T = p + q + r.
+
+To finish with all shards of a single kind, set the other two final counts to zero. We check each target kind separately and pick the minimal T among feasible options.
+
+1) Target all alpha (B' = 0 and C' = 0)
+From the linear system:
+- q = (B + C) / 2  → must be integer, so B + C is even
+- p - r = (B - C) / 2
+
+For fixed difference p - r, T = p + q + r is minimized by making the smaller of p, r equal to 0. This yields:
+- minimal T_alpha = q + |p - r| = (B + C)/2 + |(B - C)/2| = max(B, C)
+
+Budgets to check:
+- q ≤ L_bc
+- If B ≥ C: p = (B - C)/2 ≤ L_ab (with r = 0)
+- If C > B: r = (C - B)/2 ≤ L_ca (with p = 0)
+
+2) Target all beta (A' = 0 and C' = 0)
+Analogously:
+- r = (A + C) / 2  → A + C must be even
+- p - q = (A - C) / 2
+- minimal T_beta = max(A, C)
+
+Budgets to check:
+- r ≤ L_ca
+- If A ≥ C: p = (A - C)/2 ≤ L_ab (with q = 0)
+- If C > A: q = (C - A)/2 ≤ L_bc (with p = 0)
+
+3) Target all gamma (A' = 0 and B' = 0)
+Analogously:
+- p = (A + B) / 2  → A + B must be even
+- q - r = (B - A) / 2
+- minimal T_gamma = max(A, B)
+
+Budgets to check:
+- p ≤ L_ab
+- If A ≥ B: r = (A - B)/2 ≤ L_ca (with q = 0)
+- If B > A: q = (B - A)/2 ≤ L_bc (with r = 0)
+
+Why budgets cannot force more bridges than these minima:
+For a fixed target kind, the solution space for (p, q, r) is an affine line parameterized by a nonnegative t. For example, for all alpha:
+- Let d = (B - C)/2 and q fixed at (B + C)/2.
+- Solutions have the form p = max(d, 0) + t, r = max(-d, 0) + t, t ≥ 0.
+Increasing t increases both p and r, hence increases total T and cannot help satisfy upper bounds. Therefore, either the minimal choice t = 0 satisfies the budgets, or no solution exists for that target.
+
+Algorithm:
+- Compute feasibility and minimal T for each of the three targets as above.
+- Return the minimum T among feasible targets, or -1 if none is feasible.
+
+Complexity:
+- O(1) per test since it is a constant amount of arithmetic and comparisons.
+
+
+Reference implementation (C++17):
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+using int64 = long long;
+const long long INF = (1LL << 62);
+
+bool all_alpha(long long A, long long B, long long C,
+               long long L_ab, long long L_bc, long long L_ca,
+               long long &ans) {
+    if ((B + C) % 2 != 0) return false;
+    long long q = (B + C) / 2; // beta–gamma bridges
+    if (q > L_bc) return false;
+
+    if (B >= C) {
+        long long p = (B - C) / 2; // alpha–beta bridges
+        if (p > L_ab) return false;
+        // r = 0 is optimal
+    } else {
+        long long r = (C - B) / 2; // gamma–alpha bridges
+        if (r > L_ca) return false;
+        // p = 0 is optimal
+    }
+
+    ans = max(B, C);
+    return true;
+}
+
+bool all_beta(long long A, long long B, long long C,
+              long long L_ab, long long L_bc, long long L_ca,
+              long long &ans) {
+    if ((A + C) % 2 != 0) return false;
+    long long r = (A + C) / 2; // gamma–alpha bridges
+    if (r > L_ca) return false;
+
+    if (A >= C) {
+        long long p = (A - C) / 2; // alpha–beta bridges
+        if (p > L_ab) return false;
+        // q = 0 is optimal
+    } else {
+        long long q = (C - A) / 2; // beta–gamma bridges
+        if (q > L_bc) return false;
+        // p = 0 is optimal
+    }
+
+    ans = max(A, C);
+    return true;
+}
+
+bool all_gamma(long long A, long long B, long long C,
+               long long L_ab, long long L_bc, long long L_ca,
+               long long &ans) {
+    if ((A + B) % 2 != 0) return false;
+    long long p = (A + B) / 2; // alpha–beta bridges
+    if (p > L_ab) return false;
+
+    if (A >= B) {
+        long long r = (A - B) / 2; // gamma–alpha bridges
+        if (r > L_ca) return false;
+        // q = 0 is optimal
+    } else {
+        long long q = (B - A) / 2; // beta–gamma bridges
+        if (q > L_bc) return false;
+        // r = 0 is optimal
+    }
+
+    ans = max(A, B);
+    return true;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    long long A, B, C;
+    long long L_ab, L_bc, L_ca;
+    if (!(cin >> A >> B >> C)) return 0;
+    if (!(cin >> L_ab >> L_bc >> L_ca)) return 0;
+
+    long long best = INF, cur;
+
+    if (all_alpha(A, B, C, L_ab, L_bc, L_ca, cur)) best = min(best, cur);
+    if (all_beta(A, B, C, L_ab, L_bc, L_ca, cur)) best = min(best, cur);
+    if (all_gamma(A, B, C, L_ab, L_bc, L_ca, cur)) best = min(best, cur);
+
+    cout << (best == INF ? -1 : best) << '\n';
+    return 0;
+}
+```

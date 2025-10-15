@@ -1,0 +1,108 @@
+Corrections to the earlier reasoning
+
+- In the “end with all C” case, the final count expression was misstated. The correct formula is C' = C − 2z + A (not C − 2z + B). This also affects the upper bound on z derived from requiring C' ≥ 1.
+- For completeness, it helps to express z ≤ L_ca and y ≤ L_bc as explicit upper bounds on the free variable in each target case (although the original reasoning implicitly accounted for them). Below is a cleaned-up, symmetric set of constraints.
+
+Corrected and consolidated reasoning to guide test design
+
+Key invariants and variables
+- Let x, y, z be the counts of AB, BC, and CA bridges performed (0 ≤ x ≤ L_ab, etc.).
+- Final counts after these bridges:
+  • A' = A − x − z + y
+  • B' = B − x − y + z
+  • C' = C − y − z + x
+  • Total T' = A + B + C − (x + y + z)
+- To end uniform in a specific type, set the other two final counts to 0 and solve for x, y, z.
+
+End with all A (B' = 0, C' = 0, A' ≥ 1)
+- Solving:
+  • y = (B + C)/2 (must be integer → parity: B + C even)
+  • z = x − (B − C)/2
+  • A' = A − 2x + B
+- Feasibility (all must hold):
+  • Budget on fixed pair: y ≤ L_bc
+  • Lower bound: x ≥ max(0, (B − C)/2)
+  • Upper bounds: x ≤ L_ab; z ≤ L_ca ⇒ x ≤ L_ca + (B − C)/2; A' ≥ 1 ⇒ x ≤ floor((A + B − 1)/2)
+- Minimum bridges: k_A = x + y + z = C + 2x, so minimize x within the feasible interval.
+
+End with all B (A' = 0, C' = 0, B' ≥ 1)
+- Solving:
+  • z = (A + C)/2 (must be integer → parity: A + C even)
+  • y = x − (A − C)/2
+  • B' = B − 2x + A
+- Feasibility:
+  • Budget on fixed pair: z ≤ L_ca
+  • Lower bound: x ≥ max(0, (A − C)/2)
+  • Upper bounds: x ≤ L_ab; y ≤ L_bc ⇒ x ≤ L_bc + (A − C)/2; B' ≥ 1 ⇒ x ≤ floor((A + B − 1)/2)
+- Minimum bridges: k_B = x + y + z = C + 2x, minimize x.
+
+End with all C (A' = 0, B' = 0, C' ≥ 1)
+- Solving:
+  • x = (A + B)/2 (must be integer → parity: A + B even)
+  • y = z − (A − B)/2
+  • C' = C − 2z + A
+- Feasibility:
+  • Budget on fixed pair: x ≤ L_ab
+  • Lower bound: z ≥ max(0, (A − B)/2)
+  • Upper bounds: z ≤ L_ca; y ≤ L_bc ⇒ z ≤ L_bc + (A − B)/2; C' ≥ 1 ⇒ z ≤ floor((A + C − 1)/2)
+- Minimum bridges: k_C = x + y + z = B + 2z, minimize z.
+
+Implications for test design (unchanged except for the corrected C' expression)
+1) Input range boundaries
+- Minimal counts:
+  • Single shard present (e.g., 1,0,0) → already uniform, answer 0.
+  • Exactly two shards:
+    – Same type (e.g., 2,0,0): no moves needed/possible; answer 0.
+    – Different types (e.g., 1,1,0): exactly one move possible if the corresponding budget ≥ 1.
+- Zero budgets:
+  • All L = 0: solvable iff already uniform; else −1.
+  • Exactly one L > 0: only targets whose fixed-pair requirement matches that L can be feasible; others impossible.
+- Maximal values:
+  • A, B, C, L near 2^31. Ensure 64-bit arithmetic for sums (A+B, etc.), half-sums, and k. Include cases where k > 2^31−1 (e.g., C = 2^31) to catch 32-bit overflow.
+- Tight boundaries:
+  • Fixed half-sum exactly equals the matching budget (feasible on the nose) vs off by 1 (infeasible).
+  • Free-variable feasible interval width 0 (single x or z) or 1 to expose off-by-one mistakes.
+  • Upper bounds from final-positivity constraints binding exactly (e.g., A' = 1, B' = 1, or C' = 1).
+
+2) Structural edge cases
+- Already uniform: include with redundant zero budgets to ensure answer 0.
+- Only two types present: e.g., C = 0. Parity of A + B governs C-only feasibility; verify the fixed AB budget x = (A + B)/2.
+- All equal: A = B = C. Each target requires the corresponding fixed-pair budget to be at least that common count; minimal k equals that count when feasible.
+- Two equal, one different: A = B ≠ C in both directions (C > A and C < A) to exercise lower-bound sign and whether x_min/z_min collapses to 0.
+- Parity patterns:
+  • All A, B, C same parity: all three targets pass parity; budgets decide.
+  • Exactly one count of different parity: only one target is parity-feasible; if its fixed-pair budget is insufficient, result is −1.
+- Final positivity vs emptiness:
+  • Include cases where the minimal feasible x or z leads to A' = 1, B' = 1, or C' = 1 to ensure code enforces “≥ 1” for the surviving type (and does not force T' = 1 erroneously).
+
+3) Stress conditions
+- Very large instances with non-restrictive budgets, verifying O(1) logic and 64-bit handling; expect k around 10^9–10^10.
+- Skewed distributions (e.g., A ≫ B ≫ C) to make lower bounds like (B − C)/2 large and potentially collide with L_ab or final-positivity upper bounds.
+- Budget bottlenecks: the fixed-pair requirement exceeds its budget while others are huge → infeasible despite abundant total budget.
+- Nearly tight from both sides: feasible interval for x or z very narrow.
+
+4) Common implementation mistakes to target
+- Parity/integrality of the fixed half-sum (e.g., B + C must be even for A-only). Rejecting/accepting based on integer division without parity checks is a bug.
+- Incorrect handling of differences and bounds:
+  • Even though parity ensures (B − C)/2, (A − C)/2, and (A − B)/2 are integers in the feasible cases, code that tries to emulate ceilings/floors with ad hoc formulas can still go wrong for negatives; include cases with negative differences to expose this.
+- Final positivity:
+  • Requiring surviving count ≥ 1 (not just ≥ 0). Avoid allowing the empty rack.
+- Budget mapping/indexing:
+  • Ensure the fixed-pair budget (y with L_bc for A-only, z with L_ca for B-only, x with L_ab for C-only) is enforced. Use asymmetric budgets to expose mis-indexing.
+- Ignoring per-pair budgets:
+  • Do not replace per-pair limits with a total budget check.
+- Overflow:
+  • Sums and k can exceed 2^31−1; ensure 64-bit intermediates.
+- Greedy simulation:
+  • Step-by-step simulation will be too slow or get stuck on large inputs; tests should force closed-form reasoning.
+
+5) Invalid input
+- The specification rules out invalid input (negatives, non-integers, or A + B + C = 0). No need to include invalid cases unless testing parser robustness.
+
+Summary of variations to include
+- Parity regimes: all equal parity vs exactly one different.
+- Presence pattern: 1-type, 2-type, 3-type.
+- Lower-bound sign: free-variable lower bound negative/zero/positive; differences odd/even cases to stress parity checks.
+- Budget positioning: each of L_ab, L_bc, L_ca alternately the bottleneck; zero budgets; budgets exactly at the needed fixed half-sum; hugely non-restrictive budgets.
+- Scale: tiny through near-2^31; include answers exceeding 2^31−1.
+- Outcomes: already uniform (0), feasible via each target type (with minimal steps), infeasible due to parity alone, and infeasible due to budgets alone.

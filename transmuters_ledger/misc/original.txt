@@ -1,0 +1,212 @@
+Flatland is inhabited by pixels of three colors: red, green and blue. We know that if two pixels of different colors meet in a violent fight, only one of them survives the fight (that is, the total number of pixels decreases by one). Besides, if pixels of colors \( x \) and \( y \) \( (x≠y) \) meet in a violent fight, then the pixel that survives the fight immediately changes its color to \( z \) \( (z≠x; z≠y) \) . Pixels of the same color are friends, so they don't fight.
+
+The King of Flatland knows that his land will be peaceful and prosperous when the pixels are of the same color. For each of the three colors you know the number of pixels of this color that inhabit Flatland. Help the king and determine whether fights can bring peace and prosperity to the country and if it is possible, find the minimum number of fights needed to make the land peaceful and prosperous.
+
+ **Input Format:-**
+
+The first line contains three space-separated integers \( a \) , \( b \) and \( c \) \( (0<=a,b,c<=2^{31}; a+b+c>0) \) — the number of red, green and blue pixels, correspondingly.
+
+ **Output Format:-**
+
+Print a single number — the minimum number of pixel fights before the country becomes peaceful and prosperous. If making the country peaceful and prosperous is impossible, print -1.
+
+**Examples:-**
+
+Example 1
+
+ - Input: 1
+
+```
+1 1 1
+```
+
+ - Output: 1
+
+```
+1
+```
+
+ Example 2
+
+ - Input: 2
+
+```
+3 1 0
+```
+
+ - Output: 2
+
+```
+3
+```
+
+ **Note:-**
+
+In the first test sample the country needs only one fight to achieve peace and prosperity. Besides, it can be any fight whatsoever. For example, let's assume that the green and the blue pixels fight, then the surviving pixel will be red. As a result, after the fight there are two red pixels. There won't be other pixels.
+
+In the second sample the following sequence of fights is possible: red and blue, green and red, red and blue. As a result, after all fights there is one green pixel left.
+
+**Problem understanding and key observations**
+
+We are given three non-negative integers representing the counts of red, green, and blue pixels in Flatland. When two pixels of different colors fight, the survivor instantly transforms into the third color and the total number of pixels decreases by one. Pixels of the same color are peaceful and do not fight.
+
+The objective is to determine the minimum number of fights needed to reach a state where all remaining pixels are of the same color. If it is impossible to achieve such a state, we must output -1.
+
+**Key observations:**
+- In every fight, two colors each decrease by one, and the third color increases by one. The total number of pixels drops by one.
+- To end up with all pixels of a single color (say, all red), both of the other colors (green and blue) must reach zero *simultaneously*.
+- However, this is only possible if the sum of the other two colors is even. If it is odd, it is impossible to reach zero for both by pairs of reductions.
+- Therefore, for each possible target color, we must check this parity condition.
+
+**Approach**
+
+1. Let the initial counts be `redCount`, `greenCount`, and `blueCount`.
+2. For each possible final color (all red, all green, all blue), consider what it would take to reduce the other two colors to zero.
+   - For all red: Need both green and blue to become zero.
+   - For all green: Need both red and blue to become zero.
+   - For all blue: Need both red and green to become zero.
+3. For a given target color, the sum of the other two colors must be even. If it is not even, it is impossible to reach all pixels being that color.
+4. If the sum is even, the minimum number of required fights is the maximum of the other two color counts (since the last fight removes the remaining two pixels of different colors).
+5. Take the minimum of all feasible fight counts (over all three target colors).
+6. If none are feasible (which never happens for valid input as at least one sum is even), output -1.
+
+**Code**
+```cpp
+#include <iostream>
+#include <algorithm>
+
+/**
+ * @class PixelFightSimulator
+ * @brief Computes the minimum number of fights required to unify all pixels to one color.
+ *
+ * The class encapsulates the arithmetic needed to test each possible final color
+ * independently and record the minimal number of fights across all feasible endings.
+ */
+class PixelFightSimulator {
+public:
+    /**
+     * @brief Construct a new PixelFightSimulator.
+     * @param redCount   Initial number of red pixels.
+     * @param greenCount Initial number of green pixels.
+     * @param blueCount  Initial number of blue pixels.
+     */
+    PixelFightSimulator(long long redCount, long long greenCount, long long blueCount)
+        : redCount(redCount), greenCount(greenCount), blueCount(blueCount),
+          minimumFights(kInfinity) {}
+
+    /**
+     * @brief Compute the minimal number of fights needed to make all pixels the same color.
+     *
+     * The method considers three scenarios: ending with all red, all green, or all blue.
+     * Each scenario is feasible only when the sum of the other two colors is even.
+     *
+     * @return The minimum number of required fights.
+     */
+    long long computeMinimumFights() {
+        tryFinalColor(greenCount, blueCount); // Try ending as all red
+        tryFinalColor(redCount, blueCount);   // Try ending as all green
+        tryFinalColor(redCount, greenCount);  // Try ending as all blue
+        return minimumFights;
+    }
+
+private:
+    long long redCount;
+    long long greenCount;
+    long long blueCount;
+    long long minimumFights;
+
+    /**
+     * @brief Sentinel "infinite" value for initialization of minimumFights.
+     * @note Chosen as (1LL << 62), which is safely larger than any possible answer
+     *       under the given constraints (a, b, c ≤ 2^31).
+     */
+    static constexpr long long kInfinity = (1LL << 62);
+
+    /**
+     * @brief Consider a final-color scenario defined by two contributing color counts.
+     *
+     * If `(colorCount1 + colorCount2)` is even, the scenario is feasible. The fights
+     * needed equal `max(colorCount1, colorCount2)`. The global minimum is updated if
+     * this value is smaller.
+     *
+     * @param colorCount1 Count of the first contributing color.
+     * @param colorCount2 Count of the second contributing color.
+     */
+    void tryFinalColor(long long colorCount1, long long colorCount2) {
+        if ((colorCount1 + colorCount2) % 2 == 0) {
+            long long requiredFights = std::max(colorCount1, colorCount2);
+            minimumFights = std::min(minimumFights, requiredFights);
+        }
+    }
+};
+
+/**
+ * @brief Entry point: reads input, runs the simulator, prints the answer.
+ *
+ * @return 0 on successful execution.
+ */
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    long long redCount, greenCount, blueCount;
+    std::cin >> redCount >> greenCount >> blueCount;
+
+    PixelFightSimulator simulator(redCount, greenCount, blueCount);
+    std::cout << simulator.computeMinimumFights() << '\n';
+
+    return 0;
+}
+
+```
+
+**Code Explanation**
+
+- The solution is structured as a class, `PixelFightSimulator`, which encapsulates all logic and adheres to clean code principles and explicit naming.
+- The constructor stores the initial counts for each color and initializes `minimumFights` to a large sentinel value.
+- The `computeMinimumFights()` method tries all three possible scenarios (ending with all red, all green, or all blue), using the helper method `tryFinalColor`.
+- The `tryFinalColor` method checks whether it is possible to eliminate two colors to zero simultaneously (i.e., their sum is even). If feasible, it updates the running minimum number of fights required.
+- The `main` function reads the input, creates an instance of the simulator, runs the computation, and prints the result.
+
+**Example Walkthrough**
+
+Suppose the input is:
+
+```
+4 5 3
+```
+
+1. To end with all red:
+
+   - Sum of green and blue: \( 5 + 3 = 8 \) (even)
+   - Minimum fights needed: \( \max(5, 3) = 5 \)
+
+2. To end with all green:
+
+   - Sum of red and blue: \( 4 + 3 = 7 \) (odd)
+   - Not feasible.
+
+3. To end with all blue:
+
+   - Sum of red and green: \( 4 + 5 = 9 \) (odd)
+   - Not feasible.
+
+The only feasible scenario is ending with all red, which requires 5 fights. So the output is `5`.
+
+**Complexity Analysis**
+
+- **Time Complexity:**
+
+  - Each possible target color (three in total) is checked by a constant-time calculation.
+  - Each involves only a few arithmetic operations (addition, modulus, max, min).
+  - So the overall time complexity is \( O(1) \).
+
+- **Space Complexity:**
+
+  - Only a fixed number of variables are used regardless of the input size.
+  - No dynamic memory or complex data structures are required.
+  - So the overall space complexity is \( O(1) \).
+
+**Conclusion**
+
+This approach directly leverages the mathematical invariants of the problem—specifically, the requirement that the sum of the two non-target colors must be even for it to be possible to eliminate both. It checks all three possible scenarios, calculates the minimum number of fights efficiently, and is robust even for the largest input sizes. The solution is optimal, runs in constant time and space, and is easy to understand and maintain.

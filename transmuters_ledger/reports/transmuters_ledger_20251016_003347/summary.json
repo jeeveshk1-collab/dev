@@ -1,0 +1,1409 @@
+{
+  "problem_name": "transmuters_ledger",
+  "solutions": {
+    "hunyuan-t1-dev-20250822/run_01.cpp": {
+      "summary": {
+        "status": "SUCCESS",
+        "passed": 32,
+        "failed": 0,
+        "total_run": 32,
+        "total_available": 32
+      },
+      "results": [
+        {
+          "test_name": "example_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "example_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 20.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 20.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 20.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_large_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_large_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 30.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_edge_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 20.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3456
+        }
+      ]
+    },
+    "hunyuan-t1-dev-20250822/run_02.cpp": {
+      "summary": {
+        "status": "SUCCESS",
+        "passed": 32,
+        "failed": 0,
+        "total_run": 32,
+        "total_available": 32
+      },
+      "results": [
+        {
+          "test_name": "example_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "example_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_small_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_large_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_edge_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        }
+      ]
+    },
+    "hunyuan-t1-dev-20250822/run_03.cpp": {
+      "summary": {
+        "status": "SUCCESS",
+        "passed": 32,
+        "failed": 0,
+        "total_run": 32,
+        "total_available": 32
+      },
+      "results": [
+        {
+          "test_name": "example_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "example_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_small_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_small_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 20.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_small_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_large_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_large_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 20.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_edge_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 20.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        }
+      ]
+    },
+    "hunyuan-t1-latest/run_01.cpp": {
+      "summary": {
+        "status": "FAILURE",
+        "passed": 23,
+        "failed": 9,
+        "total_run": 32,
+        "total_available": 32
+      },
+      "results": [
+        {
+          "test_name": "example_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "example_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_small_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_6.in",
+          "status": "WRONG_ANSWER",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328,
+          "actual_output": "-1\n"
+        },
+        {
+          "test_name": "test_small_7.in",
+          "status": "WRONG_ANSWER",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328,
+          "actual_output": "-1\n"
+        },
+        {
+          "test_name": "test_small_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_2.in",
+          "status": "WRONG_ANSWER",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328,
+          "actual_output": "2147483648\n"
+        },
+        {
+          "test_name": "test_large_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_4.in",
+          "status": "WRONG_ANSWER",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328,
+          "actual_output": "1500000001\n"
+        },
+        {
+          "test_name": "test_large_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_large_7.in",
+          "status": "WRONG_ANSWER",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200,
+          "actual_output": "1\n"
+        },
+        {
+          "test_name": "test_large_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_edge_3.in",
+          "status": "WRONG_ANSWER",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328,
+          "actual_output": "2\n"
+        },
+        {
+          "test_name": "test_edge_4.in",
+          "status": "WRONG_ANSWER",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328,
+          "actual_output": "2\n"
+        },
+        {
+          "test_name": "test_edge_5.in",
+          "status": "WRONG_ANSWER",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456,
+          "actual_output": "7\n"
+        },
+        {
+          "test_name": "test_edge_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_9.in",
+          "status": "WRONG_ANSWER",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456,
+          "actual_output": "-1\n"
+        },
+        {
+          "test_name": "test_edge_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        }
+      ]
+    },
+    "hunyuan-turbos-latest/run_01.cpp": {
+      "summary": {
+        "status": "COMPILATION_ERROR",
+        "passed": 0,
+        "failed": 32,
+        "total_run": 0,
+        "total_available": 32
+      },
+      "results": [
+        {
+          "status": "COMPILATION_ERROR",
+          "details": "solution.cpp: In function 'll compute_min(ll, ll, ll, ll, ll, ll)':\nsolution.cpp:180:9: error: 'c' was not declared in this scope\n  180 |         c = C - use_ac;\n      |         ^\nsolution.cpp: In function 'int main()':\nsolution.cpp:435:9: error: 'c' was not declared in this scope\n  435 |         c = C - use_bc;\n      |         ^\nIn file included from /usr/local/include/c++/15.2.0/string:53,\n                 from /usr/local/include/c++/15.2.0/bits/locale_classes.h:42,\n                 from /usr/local/include/c++/15.2.0/bits/ios_base.h:43,\n                 from /usr/local/include/c++/15.2.0/ios:46,\n                 from /usr/local/include/c++/15.2.0/bits/ostream.h:43,\n                 from /usr/local/include/c++/15.2.0/ostream:42,\n                 from /usr/local/include/c++/15.2.0/iostream:43,\n                 from solution.cpp:1:\n/usr/local/include/c++/15.2.0/bits/stl_algobase.h: In instantiation of 'constexpr const _Tp& std::min(const _Tp&, const _Tp&, _Compare) [with _Tp = long long int; _Compare = long long int]':\nsolution.cpp:17:24:   required from here\n   17 |         ll use_bc = min(b, c, Lbc);\n      |                     ~~~^~~~~~~~~~~\n/usr/local/include/c++/15.2.0/bits/stl_algobase.h:285:17: error: '__comp' cannot be used as a function\n  285 |       if (__comp(__b, __a))\n      |           ~~~~~~^~~~~~~~~~\n"
+        }
+      ]
+    },
+    "solution_bf.cpp": {
+      "summary": {
+        "status": "SUCCESS",
+        "passed": 32,
+        "failed": 0,
+        "total_run": 32,
+        "total_available": 32
+      },
+      "results": [
+        {
+          "test_name": "example_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "example_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_small_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_small_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_small_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 30.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_large_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_large_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_edge_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_edge_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 20.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        }
+      ]
+    },
+    "standard.cpp": {
+      "summary": {
+        "status": "SUCCESS",
+        "passed": 32,
+        "failed": 0,
+        "total_run": 32,
+        "total_available": 32
+      },
+      "results": [
+        {
+          "test_name": "example_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "example_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_small_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 20.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_small_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 20.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_small_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_large_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_large_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_large_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_large_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 40.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_large_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_1.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_edge_2.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_edge_3.in",
+          "status": "PASSED",
+          "execution_time_ms": 20.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_edge_4.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3200
+        },
+        {
+          "test_name": "test_edge_5.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_6.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3456
+        },
+        {
+          "test_name": "test_edge_7.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_8.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_9.in",
+          "status": "PASSED",
+          "execution_time_ms": 10.0,
+          "memory_usage_kb": 3328
+        },
+        {
+          "test_name": "test_edge_10.in",
+          "status": "PASSED",
+          "execution_time_ms": 0.0,
+          "memory_usage_kb": 3200
+        }
+      ]
+    }
+  },
+  "test_cases_data": [
+    {
+      "input": "1 2 0\n1 1 0",
+      "output": "2\n",
+      "name": "example_1.in"
+    },
+    {
+      "input": "1 2 1\n0 2 0",
+      "output": "-1\n",
+      "name": "example_2.in"
+    },
+    {
+      "input": "5 0 0\n0 0 0",
+      "output": "0\n",
+      "name": "test_small_1.in"
+    },
+    {
+      "input": "1 1 0\n1 0 0",
+      "output": "1\n",
+      "name": "test_small_2.in"
+    },
+    {
+      "input": "2 0 0\n1 1 1",
+      "output": "0\n",
+      "name": "test_small_3.in"
+    },
+    {
+      "input": "3 1 2\n1 5 5",
+      "output": "-1\n",
+      "name": "test_small_4.in"
+    },
+    {
+      "input": "2 2 2\n0 2 0",
+      "output": "2\n",
+      "name": "test_small_5.in"
+    },
+    {
+      "input": "3 2 1\n1 0 2",
+      "output": "3\n",
+      "name": "test_small_6.in"
+    },
+    {
+      "input": "3 1 2\n2 0 1",
+      "output": "3\n",
+      "name": "test_small_7.in"
+    },
+    {
+      "input": "1 1 0\n0 0 0",
+      "output": "-1\n",
+      "name": "test_small_8.in"
+    },
+    {
+      "input": "4 3 1\n1 2 0",
+      "output": "3\n",
+      "name": "test_small_9.in"
+    },
+    {
+      "input": "1 4 3\n0 1 2",
+      "output": "3\n",
+      "name": "test_small_10.in"
+    },
+    {
+      "input": "2147483648 0 0\n0 0 0",
+      "output": "0\n",
+      "name": "test_large_1.in"
+    },
+    {
+      "input": "2147483648 2147483648 2147483648\n0 0 0",
+      "output": "-1\n",
+      "name": "test_large_2.in"
+    },
+    {
+      "input": "1000000000 1000000000 1000000000\n1000000000 1000000000 1000000000",
+      "output": "1000000000\n",
+      "name": "test_large_3.in"
+    },
+    {
+      "input": "1500000000 1500000001 1500000001\n2147483648 1500000000 2147483648",
+      "output": "-1\n",
+      "name": "test_large_4.in"
+    },
+    {
+      "input": "2000000000 2000000000 0\n2000000000 0 0",
+      "output": "2000000000\n",
+      "name": "test_large_5.in"
+    },
+    {
+      "input": "2147483648 2147483648 2147483648\n2147483648 2147483648 2147483648",
+      "output": "2147483648\n",
+      "name": "test_large_6.in"
+    },
+    {
+      "input": "2147483648 1 1\n2147483648 0 2147483648",
+      "output": "-1\n",
+      "name": "test_large_7.in"
+    },
+    {
+      "input": "2147483648 2000000001 2000000001\n0 2000000001 0",
+      "output": "2000000001\n",
+      "name": "test_large_8.in"
+    },
+    {
+      "input": "1000000000 2000000000 1000000000\n500000000 1500000000 0",
+      "output": "2000000000\n",
+      "name": "test_large_9.in"
+    },
+    {
+      "input": "1000000000 2000000000 2000000000\n1500000000 500000000 0",
+      "output": "2000000000\n",
+      "name": "test_large_10.in"
+    },
+    {
+      "input": "1 0 0\n0 0 0",
+      "output": "0\n",
+      "name": "test_edge_1.in"
+    },
+    {
+      "input": "1 1 0\n0 0 0",
+      "output": "-1\n",
+      "name": "test_edge_2.in"
+    },
+    {
+      "input": "4 2 0\n3 0 1",
+      "output": "4\n",
+      "name": "test_edge_3.in"
+    },
+    {
+      "input": "2 2 3\n1 10 10",
+      "output": "-1\n",
+      "name": "test_edge_4.in"
+    },
+    {
+      "input": "7 7 7\n0 6 0",
+      "output": "-1\n",
+      "name": "test_edge_5.in"
+    },
+    {
+      "input": "10 3 7\n0 5 2",
+      "output": "7\n",
+      "name": "test_edge_6.in"
+    },
+    {
+      "input": "1 6 0\n100 3 100",
+      "output": "6\n",
+      "name": "test_edge_7.in"
+    },
+    {
+      "input": "2147483648 2147483648 2147483648\n0 2147483648 0",
+      "output": "2147483648\n",
+      "name": "test_edge_8.in"
+    },
+    {
+      "input": "1000000000 999999999 0\n500000000 0 500000000",
+      "output": "1000000000\n",
+      "name": "test_edge_9.in"
+    },
+    {
+      "input": "10 8 2\n3 5 0",
+      "output": "8\n",
+      "name": "test_edge_10.in"
+    }
+  ]
+}
